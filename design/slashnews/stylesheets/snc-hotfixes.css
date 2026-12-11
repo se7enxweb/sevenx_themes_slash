@@ -58,3 +58,9 @@ body.hnd.stories-view footer.footer-main div.footer-bottom div.container div.hos
     margin-right: 0;
   }
 }
+
+/* the feed icon beside a list's heading keeps its small size on narrow screens (the picture itself is 512 px wide) */
+a.rss-icon img {
+  width: 30px;
+  height: auto;
+}

@@ -124,12 +124,7 @@
              rel="noopener noreferrer"
              title="Click to validate this page's CSS with W3C CSS validator - ensures standards-compliant styling"
              style="display: inline-block; text-decoration: none; transition: transform 0.2s;">
-            <img src="https://jigsaw.w3.org/css-validator/images/vcss-blue"
-                 width="88"
-                 height="31"
-                 alt="Valid CSS - Click to verify"
-                 style="border: 0; display: block; margin: 0 auto;">
-            <span class="sr-only">CSS3</span>
+            <span>W3C CSS</span>
           </a>
 
           {* WCAG 2.1 Level AA Badge *}
