@@ -138,7 +138,7 @@
 <nav class="nav-social" aria-label="Social navigation">
 	<ul>
 		<li class="nav-label">Follow us:</li>
-		<li><a href={"/rss/feed/main"|ezurl} target="_blank" rel="nofollow" title="Follow our RSS Feed"><i class="icon-rss-squared"></i><span class="sr-only">RSS</span></a></li>
+		<li><a href={ezini( 'SlashThemeSettings', 'MainFeedURL', 'slash.ini' )|ezurl} target="_blank" rel="nofollow" title="Follow our RSS Feed"><i class="icon-rss-squared"></i><span class="sr-only">RSS</span></a></li>
 	</ul>
 </nav>
 
