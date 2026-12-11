@@ -246,8 +246,8 @@
                     <ul>
                       <li>
                         Privacy-related inquiries may be sent to
-                        <a href="mailto:info@slashnews.earth" class="link">
-                          info@slashnews.earth</a
+                        <a href="mailto:{ezini( 'MailSettings', 'AdminEmail' )|wash}" class="link">
+                          {ezini( 'MailSettings', 'AdminEmail' )|wash}</a
                         >.
                       </li>
                     </ul>
@@ -424,8 +424,8 @@
                     <ul>
                       <li>
                         Questions regarding these terms may be sent to
-                        <a href="mailto:info@slashnews.earth" class="link">
-                          info@slashnews.earth</a
+                        <a href="mailto:{ezini( 'MailSettings', 'AdminEmail' )|wash}" class="link">
+                          {ezini( 'MailSettings', 'AdminEmail' )|wash}</a
                         >.
                       </li>
                     </ul>
@@ -478,8 +478,8 @@
                       <li>
                         If you believe your trademark rights have been violated
                         on SlashNews, please contact us at
-                        <a href="mailto:info@slashnews.earth" class="link">
-                          info@slashnews.earth</a
+                        <a href="mailto:{ezini( 'MailSettings', 'AdminEmail' )|wash}" class="link">
+                          {ezini( 'MailSettings', 'AdminEmail' )|wash}</a
                         >.
                       </li>
                     </ul>

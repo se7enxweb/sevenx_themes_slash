@@ -28,7 +28,7 @@
                 {if $has_rssfeed}
                   {def $rssfeed_uri = $rssfeed.access_url
                     $rssfeed_alt_text = concat( "ATOM Feed. ", $node.name,"'s"," user submited stories via user driven ATOM Feed. Subscribe to this rss feed for notifications of new content from this user.")
-                    $rssfeed_url = concat( 'https://feed.slashnews.earth/rss/feed/', $rssfeed_uri )}
+                    $rssfeed_url = concat( '/rss/feed/', $rssfeed_uri )}
                   <a href={$rssfeed_url|ezurl} title="{$rssfeed_alt_text}" class="rss-icon">
                     <img id="rssIconImage" src={"logos/brands/rss_feed_page_icon.png"|ezimage} alt="{$rssfeed_alt_text}"
                       title="{$rssfeed_alt_text}" />

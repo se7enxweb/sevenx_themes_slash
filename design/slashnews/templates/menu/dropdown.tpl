@@ -43,18 +43,18 @@
           {/if}
           <input type="submit" name="NewButton" value="Submit" id="btn-submit" style="display: none;">
           <a style="display: none;"
-            href="{if $current_node.depth|lt(2)}https://hackernews.portfolio.se7enx.com/submit{else}https://hackernews.portfolio.se7enx.com/c#select-a-category-first{/if}"
+            href="{if $current_node.depth|lt(2)}/submit{else}/c#select-a-category-first{/if}"
             role="submit" class="dropdown-link" {if $pagedata.is_edit}onclick="return false;"
-              {else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://hackernews.portfolio.se7enx.com/c#select-a-category-first';{/if}"
+              {else}onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = '/c#select-a-category-first';{/if}"
             {/if}></a>
         </form>
         <a {if eq( $ui_context, 'browse' )} href=
           {concat("content/browse/", $item.node_id)|ezurl} 
         {else}
-            href="{if $current_node.depth|lt(2)}https://hackernews.portfolio.se7enx.com/submit{else}https://hackernews.portfolio.se7enx.com/c#select-a-category-first{/if}"
+            href="{if $current_node.depth|lt(2)}/submit{else}/c#select-a-category-first{/if}"
             {if and( is_set( $item.data_map.open_in_new_window ), $item.data_map.open_in_new_window.data_int )}
               target="_blank" {/if} {/if} {if $pagedata.is_edit} onclick="return false;" {else}
-              onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = 'https://hackernews.portfolio.se7enx.com/c#select-a-category-first';{/if}"
+              onclick="{if and( $current_node.node_id|ne( 687 ), $current_node.class_identifier|eq('category'), $current_node.node_id|ne(707), $current_node.depth|gt(2))}event.preventDefault();document.getElementById('btn-submit').click();{else}window.location.href = '/c#select-a-category-first';{/if}"
               {/if} {if $item_class}class="dropdown-link dropdown-folder"
             {/if} rel={$item.url_alias|ezurl}>
             submit

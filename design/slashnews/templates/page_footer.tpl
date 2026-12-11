@@ -97,7 +97,7 @@
 
 <footer class="footer-main">
   <div class="footer-top"><div class="container1"></div></div>
-  <div class="grid_14 tright tm" style="padding-top: 1.0rem;"><span class="nobr">Copyright &copy; {$startyear} - {currentdate()|datetime( 'custom', '%Y' )} SlashNews.Earth.</span></div>
+  <div class="grid_14 tright tm" style="padding-top: 1.0rem;"><span class="nobr">Copyright &copy; {$startyear} - {currentdate()|datetime( 'custom', '%Y' )} {ezini( 'SlashThemeSettings', 'CopyrightHolder', 'slash.ini' )|wash}.</span></div>
   <div class="grid_14 tright tm sn-poweredby"><span>Powered by <a href="https://project.slashnews.earth/">slash</a>, <a href="https://clone.digg.one/">diggClone</a> and <a href="https://exponential.earth/">Exponential 6.0.15</a></span></div>
   <div class="grid_14 tright tm" style="padding-bottom: 2.3rem;"><span class="nobr">All Rights Reserved. Except where otherwise noted.</span></div>
 

@@ -18,13 +18,6 @@
     <div class="message-bar" id="firehose-message-tray">
       <span class="icon-quote-left"></span>
       {attribute_view_gui attribute=$current_node.data_map.short_description}
-
-      {* <p>
-        
-          
-          Follow <a href="//slashdot.org/blog">Slashdot blog</a> updates by <a href="http://feeds.feedburner.com/SlashdotSitenews">subscribing to our blog RSS feed</a>
-        
-      </p> *}
     </div>
   {/if}
 {/if}

@@ -1,7 +1,6 @@
 {*
  * parts/quotes.tpl
- * Displays a randomly selected Slashdot footer fortune quote.
- * Styled to match the Slashdot footer fortune display.
+ * Displays a randomly selected quote of the quotes folder (project.ini [SlashdotQuoteSettings] QuoteNodeID).
  *}
 {def $quote_node_id = ezini( 'SlashdotQuoteSettings', 'QuoteNodeID', 'project.ini' )}
 {def $quote_total   = fetch( 'content', 'list_count', hash(
@@ -28,12 +27,12 @@
 
 <aside class="fortune-wrap">
     <div class="fortune-meta">
-        <div class="fortune-intro"><u><a href="https://slashdot.org" rel="noopener noreferrer">Slashdot.org</a> Fortune On
+        <div class="fortune-intro"><u>Fortune
         {if $quote_date|gt( 0 )}
         <time datetime="{$quote_date|datetime( 'custom', '%Y-%m-%d' )}">{$quote_date|l10n( 'shortdate' )}</time>
         {/if}
         {if $quote_source|ne( '' )}
-        &mdash; <a class="fortune-source" href="{$quote_source|wash}" rel="noopener noreferrer">slashdot.org</a>
+        &mdash; <a class="fortune-source" href="{$quote_source|wash}" rel="noopener noreferrer">source</a>
         {/if}
         {if $quote_wayback|ne( '' )}
         <a class="fortune-archive" href="{$quote_wayback|wash}" rel="noopener noreferrer" title="View archived snapshot on Wayback Machine">[Archived]</a>

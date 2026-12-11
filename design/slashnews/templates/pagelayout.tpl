@@ -35,9 +35,9 @@
 
   {include uri='design:page_head.tpl'}
 
-  <link rel="top"       title="News for geeks, stuff that matters" href="//slashnews.earth/" >
-  <link rel="search"    title="Search SlashNews" href="//slashnews.earth/content/search">
-  <link rel="alternate" title="SlashNews ATOM Feed" href="https://slashnews.earth/rss/feed/main" type="application/atom+xml">
+  <link rel="top"       title="News for geeks, stuff that matters" href={"/"|ezurl} >
+  <link rel="search"    title="Search" href={"/content/search"|ezurl}>
+  <link rel="alternate" title="RSS feed" href={"/rss/feed/main"|ezurl} type="application/atom+xml">
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 
   <!-- google fonts  -->
