@@ -47,7 +47,7 @@
 				{/if}
 				{* Fallback to default image if no category image found *}
 				{if not($cat_img_shown)}
-					<img src="//a.fsdn.com/sd/topics/news_64.png" width="64" height="64" alt="{$node.parent.name|wash}" title="{$node.parent.name|wash}">
+					<img src={"category-default.svg"|ezimage} width="64" height="64" alt="{$node.parent.name|wash}" title="{$node.parent.name|wash}">
 				{/if}
 				{undef $cat_img_shown}
 			</a>
