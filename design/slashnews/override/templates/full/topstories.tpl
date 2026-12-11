@@ -1,0 +1,184 @@
+{* Category - Upcoming View Template - Full view *}
+
+{set-block scope=root variable=cache_ttl}0{/set-block}
+
+{def $fetch_limit = 260
+     $page_limit = 15
+     $page_limit_navigator = 15
+     $classes = array( 'story', 'youtube_video', 'instagram_video' )
+     $children = array()
+     $childrenNodes = array()
+     $childrenNodesFinal = array()
+     $child=false()
+     $total_count=0
+     $total_diggs=0
+     $parent_node_id=$node.node_id
+     $min_votes=3
+}
+
+{* $view_parameters|attribute(show,1) *}
+
+{if gt( $node.depth, '3')}
+  {set $classes=array( 'story', 'youtube_video', 'instagram_video' )}
+{/if}
+
+
+{if $node.node_id|eq( 687 )}
+  {set $parent_node_id=687}
+{elseif $node.node_id|eq( 277 )}
+  {set $parent_node_id=687}
+{elseif $node.node_id|eq( 709 )}
+  {set $parent_node_id=687}
+{elseif $node.node_id|eq( 707 )}
+  {set $parent_node_id=687}
+{/if}
+
+
+{def $startDateTimestamp=currentdate()|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)|sub(604800)
+     $endDateTimestamp=currentdate()}
+
+{*
+    $parent_node_id
+    $classes.0|attribute(show,1)
+					    array( 'attribute' false(), 382 ),
+                                                          array( 'priority', false() ),
+                                                 'offset', $view_parameters.offset,
+*}
+{* set $children=fetch( 'content', 'list', hash( 'parent_node_id', $node.node_id,
+                                                 'class_filter_type', 'exclude',
+                                                 'class_filter_array', $classes,
+      						 'sort_by', array( 'attribute', false(), 382 ),
+                                                 'limit', $fetch_limit ) ) *}
+
+{* $start - *}
+{* Fetch larger batch from the beginning to ensure proper sorting across pages *}
+{*					       'attribute_filter', array( array( 'published', '>=', $startDateTimestamp ),
+					                                  array( 'published', '<', $endDateTimestamp ) ), *}
+{set $children=fetch( 'content', 'list', hash( 'parent_node_id', $parent_node_id,
+					       'depth', 10,
+                                               'class_filter_type', 'include',
+                                               'class_filter_array', $classes,
+					       'sort_by', array( 
+                                                          array( 'published', false() ) ),
+                                               'limit', $fetch_limit ) )
+     $children_count=fetch( content, 'list_count', hash( 'parent_node_id', $parent_node_id,
+                                                         'depth', 10,
+                                                         'class_filter_type', 'include',
+                                                         'class_filter_array', $classes ) )}
+
+
+{* $children|attribute(show,1) *}
+{* $children_count|attribute(show,1) *}
+
+{* Start processing children to sort by votes *}
+{foreach $children as $index => $child}
+  {* <b>{$index}</b> *}
+  {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )
+             $total_diggs=$total_count[0]}
+
+  {if $total_diggs|ge($min_votes)}
+    {set $childrenNodes=$childrenNodes|append( array( $total_diggs, $child ) )}
+  {/if}
+
+{*if $index|eq($fetch_limit)}{break}{/if *}
+{/foreach}
+
+{if $view_parameters.dir|eq(1)}
+  {set $childrenNodes=$childrenNodes|arsort(SORT_NUMERIC)|reverse}
+{else}
+  {set $childrenNodes=$childrenNodes|arsort(SORT_NUMERIC)}
+{/if}
+
+{* Count filtered items and calculate pagination *}
+{def $filtered_total=$childrenNodes|count
+     $current_offset=first_set($view_parameters.offset, 0)
+     $start_index=$current_offset
+     $end_index=min(sum($current_offset, $page_limit_navigator), $filtered_total)}
+
+{* Take items from start_index to end_index for this page *}
+{def $loop_index=$start_index}
+{while lt($loop_index, $end_index)}
+  {if is_set($childrenNodes[$loop_index])}
+    {set $child=$childrenNodes[$loop_index]
+         $childrenNodesFinal=$childrenNodesFinal|append( array( $child[0], $child ) )}
+  {/if}
+  {set $loop_index=sum($loop_index, 1)}
+{/while}
+{undef $loop_index}
+
+{undef $start_index $end_index}
+
+{if $view_parameters.dir|eq(1)}
+  {set $childrenNodesFinal=$childrenNodesFinal|arsort(SORT_NUMERIC)|reverse|array_values}
+{else}
+  {set $childrenNodesFinal=$childrenNodesFinal|arsort(SORT_NUMERIC)|array_values}
+{/if}
+
+{* $childrenNodesFinal|attribute(show,2) *}
+
+{* $childrenNodesFinal[0]|attribute(show,1})
+{$childrenNodesFinal[0][1]|attribute(show,1) *}
+
+{* $children_count|attribute(show,1) *}
+
+{* include uri='design:parts/page_header_google_ads.tpl' *}
+
+<div class="container">
+  <div class="main-wrap has-rail-right">
+    <div class="main-content">
+      <div id="firehose" class="nothumbs">
+        <!-- WIT -->
+        <div id="articles"></div>
+        
+                {include name=navigator
+                         uri='design:navigator/slashdot.tpl'
+                         page_uri=$node.url_alias
+                         item_count=$filtered_total
+                         view_parameters=$view_parameters
+                         item_limit=$page_limit_navigator}
+        <div id="firehoselist" class="fhroot row">
+          {* Articles will be rendered here via node_view_gui in line view mode *}
+
+                {* Render articles based on node depth *}
+                {if gt( $node.depth, '1')}
+                  {if $childrenNodesFinal|count}
+                    {foreach $childrenNodesFinal as $child}
+                      {node_view_gui view=line content_node=$child[1][1] current_node=$node}
+                      {delimiter}
+                      {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
+                      {/delimiter}
+                    {/foreach}
+                  {else}
+                    <div style="border-top: 1px solid var(--border-accent);"></div>
+                    No stories have been voted to the homepage yet.
+                    <div style="border-top: 1px solid var(--border-accent);"></div>
+                  {/if}
+                {else}
+                  {if $childrenNodesFinal|count}
+                    {foreach $childrenNodesFinal as $child}
+                      {cache-block keys=$child}
+                      {node_view_gui view=line content_node=$child[1][1] current_node=$node}
+                      {/cache-block}
+                      {delimiter}
+                      {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
+                      {/delimiter}
+                    {/foreach}
+                  {/if}
+                {/if}
+
+                {* Bottom Pagination *}
+                {include name=navigator
+                         uri='design:navigator/slashdot.tpl'
+                         page_uri=$node.url_alias
+                         item_count=$filtered_total
+                         view_parameters=$view_parameters
+                         item_limit=$page_limit_navigator
+                         position='bottom'}
+
+{undef $filtered_total $current_offset}
+
+        </div>{* End firehoselist *}
+      </div>{* End firehose *}
+    </div>{* End main-content *}
+  </div>{* End main-wrap *}
+</div>{* End container *}
