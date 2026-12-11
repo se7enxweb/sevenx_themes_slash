@@ -171,7 +171,7 @@
                               {/if}
                               {* Generic fallback only if no image was found *}
                               {if $cat_img_shown|not}
-                                <img src="/design/slashnews/images/category-default.png" width="64" height="64" alt="{$child.name|wash}" title="{$child.name|wash}" style="background: #f0f0f0; border-radius: 4px; display: block;">
+                                <img src={"category-default.svg"|ezimage} width="64" height="64" alt="{$child.name|wash}" title="{$child.name|wash}" style="background: #f0f0f0; border-radius: 4px; display: block;">
                               {/if}
                               {undef $cat_img_shown}
                             </a>
