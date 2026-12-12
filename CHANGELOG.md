@@ -1,5 +1,18 @@
 # Changelog of sevenx_themes_slash
 
+## 0.0.1.2 (2026-12-12)
+
+- Fixed: The slashnews design works on phones, tablets and at 200 % zoom. From 1023 px down the header is in rows (the
+  logo with the member's links, the site links as 44 px tiles, the search across the width), every tap target (vote
+  and discussion buttons, comment counts, category pictures, story titles and source links, paging, breadcrumbs,
+  moderation and comment controls, footer links) is at least 44 x 44 px with 8 px between them, story titles use the
+  width, story text is readable (0.9 rem, following the font size setting), content has 16 px on the sides, the
+  comment counters no longer overlap the threshold slider, and the settings and back-to-top buttons sit at the
+  bottom right instead of over the paging. Wider screens keep the desktop look.
+- Fixed: Story titles fall back to a sans-serif font where Arial is missing (Android showed them in a serif font).
+- Fixed: In dark mode the comment list and the fine print above it lose the white box behind their light text, and
+  the byline's time and department are readable.
+
 ## 0.0.1.1 (2026-12-12)
 
 - Fixed: The footer's link list (FAQ to Credits) is one line of small links again; 0.0.1.0 showed it in 45 px type,
