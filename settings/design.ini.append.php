@@ -9,8 +9,7 @@ DesignExtensions[]=sevenx_themes_slash
 CSSFileList[]=libs/fontawesome/css/all.min.css
 CSSFileList[]=reset.css
 CSSFileList[]=main.css
-CSSFileList[]=snc.css
-CSSFileList[]=snc-app.css
+CSSFileList[]=slash.css
 CSSFileList[]=snc-hotfixes.css
 
 [JavaScriptSettings]
