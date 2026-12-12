@@ -76,72 +76,49 @@
                       </td>
                     </tr>
                   {/if}
+                  {* The member's submitted and upvoted stories. Members who joined before slash have a category
+                     (submitted) and a folder (upvoted) below their profile; every other member gets the same lists on
+                     the profile itself, chosen by the view parameter (stories): /(stories)/submitted, /(stories)/upvoted.
+                     Both lists are fetched by the member (owner, votes), not by the nodes below the profile. *}
+                  {def $member_stories = first_set( $view_parameters.stories, 'submitted' )
+                       $member_submitted_uri = concat( $node.url_alias, '/(stories)/submitted' )
+                       $member_diggs_uri = concat( $node.url_alias, '/(stories)/upvoted' )}
+                  {foreach $node.children as $member_child}
+                      {if eq( $member_child.class_identifier, 'folder' )}
+                          {set $member_diggs_uri = $member_child.url_alias}
+                      {elseif eq( $member_child.class_identifier, 'category' )}
+                          {set $member_submitted_uri = $member_child.url_alias}
+                      {/if}
+                  {/foreach}
                   <tr>
                     <th>Links</th>
                     <td>
-                      <a href={concat( $node.url_alias,'/submitted')|ezurl} class="link">submissions</a> |
-                      <a href={concat( $node.url_alias,'/diggs')|ezurl} class="link">upvoted</a>
+                      <a href={$member_submitted_uri|ezurl} class="link">submissions</a> |
+                      <a href={$member_diggs_uri|ezurl} class="link">upvoted</a>
                       {* | <a href={concat( $node.url_alias,'/comments')|ezurl}} class="link">comments</a> *}
                       {* | <a href="#" class="link">favourites</a> *}
                     </td>
                   </tr>
 
-                  {*if $node.object.data_map.show_children.data_int *}
-                  {def $fetch_limit = 260
-                        $page_limit = 10
-                        $classes = array( 'story', 'youtube_video', 'instagram_video' )
-                        $children = array()
-                        $children_count = ''}
-
-                  {* if le( $node.depth, '3')}
-                          {set $classes=array( 'link','category','article', 'folder', 'image', 'user' )}
+                  <tr>
+                    <th>
+                      {if eq( $member_stories, 'upvoted' )}
+                        <a class="link" href={$member_diggs_uri|ezurl()}>Upvoted Stories</a>
+                      {else}
+                        <a class="link" href={$member_submitted_uri|ezurl()}>Submitted Stories</a>
                       {/if}
-
-                      {if and( $node.parent.node_id|eq( 12 ), le( $node.depth, '4' ) )}
-                          {set $classes=array( 'story', 'youtube_video', 'instagram_video' )}
-                      {/if *}
-
-                  {* if and( $node.node_id|eq( 12 ), le( $node.depth, '3') )}
-                          {set $classes=array( 'link', 'article', 'folder', 'image', 'user' )}
-                      {/if *}
-
-                  {def $parent_node_id=$node.node_id}
-
-                  {set $children=fetch( 'content', 'tree', hash( 'parent_node_id', $parent_node_id,
-                        'offset', $view_parameters.offset,
-                        'class_filter_type', 'include',
-                        'class_filter_array', $classes,
-                        'depth', 4,
-                        'sort_by', array( 'published', false() ),
-                        'limit', $page_limit ) )
-                        $children_count=fetch( content, 'tree_count', hash( 'parent_node_id', $parent_node_id,
-                        'class_filter_type', 'include',
-                        'class_filter_array', $classes ) )}
-
-                  {if $children|count}
-                    <tr>
-                      <th>
-                        <a class="link" href={concat( $node.url_alias, '/submitted' )|ezurl()}>Submitted Stories</a>
-                      </th>
-                      <td>
-                        <div class="content-view-children float-break">
-                          {foreach $children as $index => $child}
-                            {node_view_gui view=line content_node=$child current_node=$node}
-                            {delimiter}
-                            {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
-                            {/delimiter}
-                          {/foreach}
-                        </div>
-
-                        {include name=navigator
-                                    uri='design:navigator/google.tpl'
-                                    page_uri=$node.url_alias
-                                    item_count=$children_count
-                                    view_parameters=$view_parameters
-                                    item_limit=$page_limit}
-                      </td>
-                    </tr>
-                  {/if}
+                    </th>
+                    <td>
+                      {include uri='design:parts/member_stories.tpl'
+                               mode=cond( eq( $member_stories, 'upvoted' ), 'dugg', 'submitted' )
+                               member_id=$node.contentobject_id
+                               limit=10
+                               offset=first_set( $view_parameters.offset, 0 )
+                               page_uri=concat( $node.url_alias, '/(stories)/', cond( eq( $member_stories, 'upvoted' ), 'upvoted', 'submitted' ) )
+                               more_uri=false()
+                               current_node=$node}
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
