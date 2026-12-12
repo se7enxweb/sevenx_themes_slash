@@ -2,6 +2,13 @@
 
 {set-block scope=root variable=cache_ttl}0{/set-block}
 
+{* One copy of this list per page and per set of roles (never per member: the vote widget is the same for every
+   reader and the pagelayout fits it to the reader); renewed by every vote, by new content and after an hour. *}
+{cache-block keys=array( 'slash-list', $node.node_id, $view_parameters.offset|int, $view_parameters.dir,
+                         concat( fetch( 'user', 'current_user' ).role_id_list|implode( ',' ), ';',
+                                 fetch( 'user', 'current_user' ).limited_assignment_value_list|implode( ',' ) ),
+                         fetch( 'contextual', 'vote_version' ) ) cache_ttl=3600}
+
 {def $childNodes = array()}
 {def $fetch_limit = 460
      $page_limit = 800
@@ -60,12 +67,13 @@
   {def $start=0
                                $end=$start|sum(10)}
 {/if}
+{* every vote count of the list in one query (sevenx_slash) *}
+{def $slash_counts=$children|slash_digg_counts}
 
 {for $start to $end as $index}
   {set $child=$children[$index]}
   {* <b>{$index}-{$child.url_alias}</b><hr> *}
-  {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )
-                                  $total_diggs=$total_count[0]}
+  {set $total_diggs=first_set( $slash_counts[$child.contentobject_id], 0 )}
   {if is_set($child)}
     {set $childrenNodes=$childrenNodes|append( array( $total_diggs, $child ) )}
   {/if}
@@ -176,11 +184,9 @@
                   {if gt( $node.depth, '1')}
                     {if $children_count}
                       {foreach $childrenNodes as $index => $child}
-                        {cache-block keys=$child[0]}
                         {if and( $total_index|ge(0), $counter|le($page_limit_navigator) )}
-                          {node_view_gui view=line content_node=$child[1] current_node=$node index=$total_index}
+                          {node_view_gui view=line content_node=$child[1] current_node=$node index=$total_index diggs=first_set( $slash_counts[$child[1].contentobject_id], 0 )}
                         {/if}
-                        {/cache-block}
 
                         {delimiter}
                         {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
@@ -203,9 +209,7 @@
                   {else}
                     {if $children_count}
                       {foreach $children as $index => $child}
-                        {cache-block keys=$child}
-                        {node_view_gui view=line content_node=$child current_node=$node index=$index}
-                        {/cache-block}
+                        {node_view_gui view=line content_node=$child current_node=$node index=$index diggs=first_set( $slash_counts[$child.contentobject_id], 0 )}
                         {delimiter}
                         {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
                         {/delimiter}
@@ -228,3 +232,4 @@
     </div>
   </div>
 </div>
+{/cache-block}

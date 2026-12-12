@@ -11,7 +11,8 @@
         "php": ">=8.0",
         "se7enxweb/exponential-legacy-installer": "^2.2.6",
         "se7enxweb/sevenx_diggclone": "^1.1.33",
-        "se7enxweb/sevenx_digg": "^1.1.9"
+        "se7enxweb/sevenx_digg": "^1.1.9",
+        "se7enxweb/sevenx_slash": "dev-main"
     },
     "extra": {
         "exponential": { "status": "community" },

@@ -2,6 +2,14 @@
 
 {set-block scope=root variable=cache_ttl}0{/set-block}
 
+{* One copy of this list per page and per set of roles (never per member: the vote widget is the same for every
+   reader and the pagelayout fits it to the reader); renewed by every vote (not the category list of /c, which shows
+   no votes), by new content and after an hour. *}
+{cache-block keys=array( 'slash-list', $node.node_id, $view_parameters.offset|int, $view_parameters.dir,
+                         concat( fetch( 'user', 'current_user' ).role_id_list|implode( ',' ), ';',
+                                 fetch( 'user', 'current_user' ).limited_assignment_value_list|implode( ',' ) ),
+                         cond( eq( $node.node_id, 687 ), 'no-votes', fetch( 'contextual', 'vote_version' ) ) ) cache_ttl=3600}
+
 {* Fetch current user for permission checks *}
 {def $current_user = fetch('user', 'current_user')}
 
@@ -82,9 +90,10 @@
   {* Root category page - just display categories, no vote sorting needed *}
 {else}
   {* Subcategory page - sort stories by votes *}
+{* every vote count of the list in one query (sevenx_slash) *}
+{def $slash_counts=$children|slash_digg_counts}
   {foreach $children as $index => $child}
-    {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )
-               $total_diggs=$total_count[0]}
+    {set $total_diggs=first_set( $slash_counts[$child.contentobject_id], 0 )}
 
     {if $total_diggs|ge($min_votes)}
       {set $childrenNodes=$childrenNodes|append( array( $total_diggs, $child ) )}
@@ -152,6 +161,10 @@
                   {if $children_count}
                     <div class="category-list" style="padding: 2rem 0;">
                       {foreach $children as $child}
+                        {* one block per category: its story count changes only when something below it is published
+                           (modified_subnode), its submit button with the reader's roles *}
+                        {cache-block keys=array( 'slash-category-item', $child.node_id, $child.modified_subnode, $child.object.modified, $current_user.is_logged_in,
+                                                 $current_user.role_id_list|implode( ',' ), $current_user.limited_assignment_value_list|implode( ',' ) ) ignore_content_expiry cache_ttl=3600}
                         <div class="category-item" style="border-bottom: 1px solid var(--border-accent, #ccc); padding: 1.5rem 0; margin-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; max-width: 100%;">
                           <div class="category-icon" style="flex-shrink: 0; margin-top: 0.25rem; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
                             <a href={$child.url_alias|ezurl} style="display: block; width: 64px; height: 64px;">
@@ -260,6 +273,7 @@
                           </div>
 
                         </div>
+                        {/cache-block}
                       {/foreach}
                     </div>
                   {else}
@@ -318,7 +332,7 @@
                       {set $child=$childrenNodesFinal[$index]}
 
                       {if $index|le($page_limit_navigator)}
-                        {node_view_gui view=line content_node=$childrenNodesFinal[$index][1][1] current_node=$node index=$index|inc}
+                        {node_view_gui view=line content_node=$childrenNodesFinal[$index][1][1] current_node=$node index=$index|inc diggs=first_set( $slash_counts[$childrenNodesFinal[$index][1][1].contentobject_id], 0 )}
                       {/if}
 
                       {delimiter}
@@ -414,3 +428,4 @@
     </div>{* End main-content *}
   </div>{* End main-wrap *}
 </div>{* End container *}
+{/cache-block}

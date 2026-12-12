@@ -4,23 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {def $basket = fetch( shop, basket )
-     $basket_qty        = 0
-     $basket_is_empty   = cond( $current_user.is_logged_in, fetch( shop, basket ).is_empty, 1 )
-     $user_hash         = concat( $current_user.role_id_list|implode( ',' ), ',', $current_user.limited_assignment_value_list|implode( ',' ) )
+  {* The page is built from cache-blocks keyed on the reader's roles ($user_hash), never on the member: what differs per
+     member is rendered on every request outside them (parts/user_access.tpl, and the vote buttons, which
+     slash_vote_state fits to the reader in the module result). slash has no shop: no basket lookups. *}
+  {def $user_hash         = concat( $current_user.role_id_list|implode( ',' ), ',', $current_user.limited_assignment_value_list|implode( ',' ), ',', $current_user.is_logged_in|choose( 'a', 'm' ) )
      $path_array        = array()
      $path_normalized   = ''
      $indexpage         = ezini( 'NodeSettings', 'RootNode', 'content.ini' )
      $pagerootdepth    = ezini( 'SiteSettings', 'RootNodeDepth', 'site.ini' )
 }
-  {foreach $basket.items as $cart_item}{set $basket_qty = $basket_qty|sum( $cart_item.item_count )}{/foreach}
   {include uri='design:page_head_displaystyles.tpl'}
 
   {if is_set( $extra_cache_key )|not}
     {def $extra_cache_key = ''}
   {/if}
 
-  {cache-block keys=array( $view_paramters.offset, $module_result.uri, $basket_is_empty, $current_user.contentobject_id, $extra_cache_key )}
+  {cache-block keys=array( $module_result.uri, $user_hash, $extra_cache_key )}
   {def $pagedata         = ezpagedata()
      $pagestyle        = $pagedata.css_classes
      $locales          = fetch( 'content', 'translation_list' )
@@ -73,6 +72,13 @@
   </script>
   <!-- Header area: START -->
   {include uri='design:page_header.tpl' current_user=$current_user}
+  {/cache-block}
+  {include uri='design:parts/user_access.tpl' current_user=$current_user}
+  {cache-block keys=array( 'header-end', $module_result.uri, $user_hash, $extra_cache_key )}
+  {if is_unset( $current_node )}
+    {def $current_node=fetch( 'content', 'node', hash( 'node_id', first_set( $module_result.node_id, 0 ) ) )}
+  {/if}
+  {include uri='design:page_header_end.tpl'}
 
   <!-- Header area quote: START -->
   <div>
@@ -116,6 +122,9 @@
   <!-- Path area: END -->*}
 
     <!-- Toolbar area: START -->
+    {if is_unset( $pagedata )}
+      {def $pagedata = ezpagedata()}
+    {/if}
     {if and( $pagedata.website_toolbar, $pagedata.is_edit|not)}
       {include uri='design:page_toolbar.tpl'}
     {/if}
@@ -151,7 +160,8 @@
         {*include uri='design:page_mainarea.tpl'*}
         <!-- Main area content: START -->
 
-        {$module_result.content}
+        {* the vote buttons fitted to the reader (sevenx_slash): one query, outside every cache-block *}
+        {$module_result.content|slash_vote_state}
 
       </div>
     </div>

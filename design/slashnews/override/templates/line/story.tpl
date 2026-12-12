@@ -1,14 +1,24 @@
-{* Story - Line view *}
-{def $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )
-     $total_diggs=$total_count[0]
-     $currentUserID=fetch( 'user', 'current_user' ).contentobject.id
-     $user_submited=$node.object.author_array.0 
-     $user_submited_username=$user_submited.login 
-     $user_submited_node=$user_submited.contentobject.main_node.url_alias
+{* Story - Line view
+   The line is kept in two cache-blocks per story and page (everything but the "hours ago"), keyed on what changes it:
+   the story (object modified), its comments (modified_subnode) and its vote count. ignore_content_expiry: publishing
+   elsewhere does not throw them away; a rename of the category or the member shows after at most an hour.
+   Lists pass the vote count in as diggs= (one query for the whole list, slash_digg_counts); else it is fetched here.
+   The vote widget is the same for every reader (see content/datatype/collect/ezdiggboxoption.tpl). *}
+{if is_set( $diggs )}
+  {def $total_diggs=$diggs}
+{else}
+  {def $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )
+       $total_diggs=$total_count[0]}
+{/if}
+{def $line_key=array( 'slash-line-story', $node.node_id, $node.object.modified, $node.modified_subnode, $total_diggs|int, first_set( $current_node.node_id, 0 ) )
      $now=currentdate()
      $diff_seconds=sub( $now, $node.object.published )
      $hours_ago=round( div( $diff_seconds, 3600 ) )
-     $days_ago=round( div( $diff_seconds, 86400 ) )
+     $days_ago=round( div( $diff_seconds, 86400 ) )}
+{cache-block keys=$line_key|append( 'a' ) ignore_content_expiry cache_ttl=3600}
+{def $user_submited=$node.object.author_array.0
+     $user_submited_username=$user_submited.login
+     $user_submited_node=$user_submited.contentobject.main_node.url_alias
      $source_domain=$node.data_map.link.content|explode('//').1|explode('/').0
 }
 
@@ -67,12 +77,14 @@
 					<span class="sodify" onclick="{literal}firehose_set_options('color', 'red'){/literal}" onkeypress="{literal}if(event.keyCode===13||event.keyCode===32)firehose_set_options('color', 'red'){/literal}" tabindex="0" role="button" title="Filter Firehose to entries rated red or better"></span>
 					<a href={concat('/#topic-', $node.contentobject_id )}><span class="icon-beaker pop1" title="Filter Firehose to entries rated red or better" onclick="{literal}firehose_set_options('color', 'red'){/literal}" onkeypress="{literal}if(event.keyCode===13||event.keyCode===32)firehose_set_options('color', 'red'){/literal}" tabindex="0" role="button"><span></a></span></span>
 					</span>
-					<div class="voting-section">{attribute_view_gui attribute=$node.data_map.diggs view_parameters=hash('node', $node, 'current_node', $node, 'currentUserID', $currentUserID, 'total_diggs', $total_diggs)}</div><span class="vote-count">{if $total_diggs|ne('')}{$total_diggs}{else}0{/if}</span> Posted by 
+					<div class="voting-section">{attribute_view_gui attribute=$node.data_map.diggs view_parameters=hash('node', $node, 'current_node', $node, 'total_diggs', $total_diggs)}</div><span class="vote-count">{if $total_diggs|ne('')}{$total_diggs}{else}0{/if}</span> Posted by 
 					{if $user_submited_username}
 						<a href={$user_submited_node|ezurl} rel="nofollow">{$user_submited_username}</a>
 					{else}
 						Anonymous
 					{/if}
+{undef $user_submited $user_submited_username $user_submited_node $source_domain}
+{/cache-block}
 					<time id="fhtime-{$node.contentobject_id}" datetime="{$node.object.published|datetime( 'custom', '%Y-%m-%d %H:%i:%s' )}">
 						{if $hours_ago|lt(24)}
 							{$hours_ago} hours ago
@@ -80,6 +92,7 @@
 							{$days_ago} days ago
 						{/if}
 					</time>
+{cache-block keys=$line_key|append( 'b' ) ignore_content_expiry cache_ttl=3600}
 					{if $node.data_map.department_slug.has_content}
 						from the <span class="dept-text">{$node.data_map.department_slug.content|explode(' ')|implode('-')|wash}</span> dept.
 					{elseif $node.parent.name}
@@ -133,3 +146,5 @@
 		{/if}
 	</div>
 </article>
+{/cache-block}
+{undef $line_key $now $diff_seconds $hours_ago $days_ago}

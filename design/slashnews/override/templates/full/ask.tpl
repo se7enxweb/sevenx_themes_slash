@@ -58,10 +58,11 @@
 
 {* Build sorted array by vote count *}
 {def $loop_index=0}
+{* every vote count of the list in one query (sevenx_slash) *}
+{def $slash_counts=$children|slash_digg_counts}
 {while lt($loop_index, count($children))}
   {set $child=$children[$loop_index]}
-  {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $child.data_map.diggs.id ) )
-                $total_diggs=$total_count[0]}
+  {set $total_diggs=first_set( $slash_counts[$child.contentobject_id], 0 )}
   {if is_set($child)}
     {set $childrenNodes=$childrenNodes|append( array( $total_diggs, $child ) )}
   {/if}
@@ -134,7 +135,7 @@
             {while lt($start_index, $end_index)}
               {if is_set($childrenNodes[$start_index])}
                 {def $child_data=$childrenNodes[$start_index]}
-                {node_view_gui view=line content_node=$child_data[1] current_node=$node}
+                {node_view_gui view=line content_node=$child_data[1] current_node=$node diggs=first_set( $slash_counts[$child_data[1].contentobject_id], 0 )}
                 {undef $child_data}
               {/if}
               {set $start_index=sum($start_index, 1)}

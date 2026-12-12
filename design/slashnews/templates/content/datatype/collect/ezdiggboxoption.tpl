@@ -1,21 +1,36 @@
-{* Get node and currentUserID from view_parameters if passed, otherwise use global context *}
+{* The vote widget of a story or comment.
+   It is the same for every reader, so the lists around it can be kept in cache-blocks: both forms of the widget are
+   written, the vote-up form between <!--sdg:<object id>:up--> and <!--/sdg-->, the undigg form between
+   <!--sdg:<object id>:dn--> and <!--/sdg-->. The pagelayout keeps the one that fits the reader
+   ({$module_result.content|slash_vote_state}, sevenx_slash): one query for the whole page, never cached per member.
+   Anonymous readers always get the vote-up form. *}
 {def $display_node=cond(is_set($view_parameters.node), $view_parameters.node, $node)
      $display_current_node=cond(is_set($view_parameters.current_node), $view_parameters.current_node, cond(is_set($current_node), $current_node, $node))
-     $display_currentUserID=cond(is_set($view_parameters.currentUserID), $view_parameters.currentUserID, cond(is_set($currentUserID), $currentUserID, fetch('user', 'current_user').contentobject.id))
-     $display_total_diggs=cond(is_set($view_parameters.total_diggs), $view_parameters.total_diggs, cond(is_set($total_diggs), $total_diggs, fetch('contextual', 'collected_digg_info_count_list', hash('object_attribute_id', $attribute.id))[0]))
-     $userDuggStory=dugg($display_node.object.id, $display_currentUserID)|not}
+     $vote_oid=$display_node.contentobject_id
+     $comments_href=''
+     $redirect_up='/'
+     $redirect_dn='/'}
+{if $display_current_node.parent.node_id|ne( 687 )}
+  {set $comments_href=concat("/contextual/diggcollectedinfo/", $display_node.node_id, "/")|ezurl()}
+{else}
+  {set $comments_href=concat($display_node.url_alias, "/")|ezurl()}
+{/if}
+{if and( $display_current_node.node_id|ne( 707 ), $display_node.parent.parent.node_id|eq( 687 ) )}
+  {set $redirect_up=$display_node.url_alias|ezurl('no')
+       $redirect_dn=$display_node.parent.url_alias|ezurl('no')}
+{/if}
 <form method="post" action={"contextual/action"|ezurl} name="digg{$display_node.node_id}" id="digg{$display_node.node_id}">
   <input type="hidden" name="ContentNodeID" value="{$display_node.node_id}">
-  <input type="hidden" name="ContentObjectID" value="{$display_node.object.id}">
+  <input type="hidden" name="ContentObjectID" value="{$vote_oid}">
   <input type="hidden" name="ViewMode" value="full">
-  <input type="hidden" name="collection_redirect"
-    value="{if $display_current_node.node_id|eq( 707 )}/{else}{if $display_node.parent.parent.node_id|eq( 687 )}{if $userDuggStory}{$display_node.url_alias|ezurl('no')}{else}{$display_node.parent.url_alias|ezurl('no')}{/if}{else}/{/if}{/if}">
+  <!--sdg:{$vote_oid}:up--><input type="hidden" name="collection_redirect" value="{$redirect_up}"><!--/sdg-->
+  <!--sdg:{$vote_oid}:dn--><input type="hidden" name="collection_redirect" value="{$redirect_dn}"><!--/sdg-->
 
   <ul class="article-digg">
-    {if or( $display_currentUserID|eq( 10 ), $userDuggStory )}
+    <!--sdg:{$vote_oid}:up-->
       <li>
-        <a onClick="{if or( $display_currentUserID|eq( 10 ), $userDuggStory )}document.getElementById('ActionCollectDiggInformation{$display_node.node_id}').click(); return false;{/if}"
-          onKeyPress="{literal}if(event.keyCode===13||event.keyCode===32){/literal}{if or( $display_currentUserID|eq( 10 ), $userDuggStory )}document.getElementById('ActionCollectDiggInformation{$display_node.node_id}').click(); return false;{/if}{literal}}{/literal}"
+        <a onClick="document.getElementById('ActionCollectDiggInformation{$display_node.node_id}').click(); return false;"
+          onKeyPress="{literal}if(event.keyCode===13||event.keyCode===32){/literal}document.getElementById('ActionCollectDiggInformation{$display_node.node_id}').click(); return false;{literal}}{/literal}"
           href="#" class="article-up" aria-label="Vote up">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
             <path d="M13 12V20H11V12H4L12 4L20 12H13Z"></path>
@@ -23,21 +38,16 @@
         </a>
       </li>
       <li>
-        <a href={if $display_current_node.parent.node_id|ne( 687 )}
-          {concat("/contextual/diggcollectedinfo/", $display_node.node_id, "/")|ezurl()} {else}
-          {concat($display_node.url_alias, "/")|ezurl()} {/if} id="diggs-{$display_node.node_id}" class="article-icon circle" aria-label="View comments and discussions">
+        <a href={$comments_href} id="diggs-{$display_node.node_id}" class="article-icon circle" aria-label="View comments and discussions">
         &#9959;
       </a>
-      {* <span class="digg-count">{if $display_total_diggs|ne('')}{$display_total_diggs}{else}0{/if}</span> *}
     </li>
-    {else}
+    <!--/sdg-->
+    <!--sdg:{$vote_oid}:dn-->
     <li>
-      <a href={if $display_current_node.parent.node_id|ne( 687 )}
-        {concat("/contextual/diggcollectedinfo/", $display_node.node_id, "/")|ezurl()} {else}
-        {concat($display_node.url_alias, "/")|ezurl()} {/if} class="article-icon circle" aria-label="View comments and discussions">
+      <a href={$comments_href} class="article-icon circle" aria-label="View comments and discussions">
         &#9959;
       </a>
-      {* <span class="digg-count">{if $display_total_diggs|ne('')}{$display_total_diggs}{else}0{/if}</span> *}
     </li>
     <li>
       <a onClick="document.getElementsByName('ContentObjectAttribute_data_option_value_{$display_node.data_map.diggs.id}')[1].checked = true;document.getElementById('ActionCollectDiggInformation{$display_node.node_id}').click(); return false;"
@@ -48,7 +58,7 @@
         </svg>
       </a>
     </li>
-    {/if}
+    <!--/sdg-->
   </ul>
   <div class="content-diggs" style="display:none">
     {let option_id=cond( is_set( $#collection_attributes[$attribute.id]), $#collection_attributes[$attribute.id].data_int, false() )}
@@ -90,4 +100,4 @@
 
       </div>
     </form>
-{undef $display_node $display_current_node $display_currentUserID $display_total_diggs $userDuggStory}
+{undef $display_node $display_current_node $vote_oid $comments_href $redirect_up $redirect_dn}
