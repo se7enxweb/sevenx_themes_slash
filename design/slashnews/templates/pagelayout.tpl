@@ -14,6 +14,8 @@
      $pagerootdepth    = ezini( 'SiteSettings', 'RootNodeDepth', 'site.ini' )
 }
   {include uri='design:page_head_displaystyles.tpl'}
+  {* hover preloading for anonymous visitors (site.ini [SpeculationSettings]), outside every cache-block *}
+  {include uri='design:page_head_speculation_rules.tpl'}
 
   {if is_set( $extra_cache_key )|not}
     {def $extra_cache_key = ''}
