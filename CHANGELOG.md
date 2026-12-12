@@ -1,5 +1,13 @@
 # Changelog of sevenx_themes_slash
 
+## 0.0.1.1 (2026-12-12)
+
+- Fixed: The footer's link list (FAQ to Credits) is one line of small links again; 0.0.1.0 showed it in 45 px type,
+  one link per line, on every page.
+- Fixed: A member's submissions and upvoted links work for every member. Members without the old category and folder
+  below their profile (every member of a new installation) got a 404; the profile now lists the member's submitted or
+  upvoted stories itself (/(stories)/submitted, /(stories)/upvoted), with paging.
+
 ## 0.0.1.0 (2026-12-12)
 
 The first release of sevenx_themes_slash, the slashnews design of slash, the free social news engine behind
