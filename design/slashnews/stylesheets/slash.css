@@ -598,3 +598,14 @@ span.pf a.close.ico,
   [data-theme="dark"] p.section-description a.link { color: rgb(128, 92, 41) !important; }
   [data-theme="dark"] ul.article-digg a.article-up { color: rgb(21, 21, 21) !important; }
 }
+
+/* Details written by hand */
+form#search { position: relative; }
+form#search button.btn.icon-search {
+  position: absolute !important; left: auto !important; right: 4px !important; top: 50% !important; bottom: auto !important;
+  transform: translateY(-50%); width: 32px; height: 24px; padding: 0; border: 0; border-radius: 3px;
+  background-color: #f60; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+form#search button.btn.icon-search::before { margin: 0; font-size: 14px; }
+ul.nav-site li + li::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; border-left: 1px solid rgba(255, 255, 255, .18); }
+div.body div[id^="text-"] a { text-decoration: underline; }
