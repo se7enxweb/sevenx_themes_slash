@@ -7,8 +7,8 @@
  * uses: the count and the arrow change at once. On a story list the page is then asked for again and the list is
  * laid out as the server returns it, so the story moves to exactly the place a full reload would give it; the
  * move is animated and the part of the list the reader looks at stays where it is.
- * Anonymous readers are sent to the login page. Any failure (no network, an HTTP error, an answer that is not the
- * expected JSON) posts the form as without JavaScript.
+ * Anonymous readers vote the same way where the site lets them (collect.ini); where it does not, or on any failure
+ * (no network, an HTTP error, an answer that is not the expected JSON), the form is posted as without JavaScript.
  *
  * Loaded through the ezjscore packer (pagelayout.tpl, ezscript_require). No library needed.
  *
@@ -55,16 +55,6 @@
     function field(form, name) {
         var input = form.querySelector('input[name="' + name + '"]');
         return input ? input.value : '';
-    }
-
-    // Exponential sets is_logged_in for a signed-in reader; the pages are cached for everyone, so ask the cookie
-    function signedIn() {
-        return /(?:^|;\s*)is_logged_in=true(?:;|$)/.test(document.cookie);
-    }
-
-    function loginURL() {
-        var link = document.querySelector('a[href$="/user/login"], a[href*="/user/login?"], a[href^="https://login."]');
-        return link ? link.href : '/user/login';
     }
 
     function callURL(form) {
@@ -243,10 +233,6 @@
     }
 
     function vote(form, undigg) {
-        if (!signedIn()) {
-            window.location.href = loginURL();
-            return;
-        }
         if (!canFetch) {
             postForm(form, undigg);
             return;
@@ -279,11 +265,10 @@
                 if (!result || typeof result !== 'object' || typeof result.ok !== 'boolean' || result.status === 'invalid') {
                     throw new Error('unexpected answer');
                 }
-                done();
                 if (result.status === 'anonymous_not_allowed') {
-                    window.location.href = loginURL();
-                    return;
+                    throw new Error('not taken here'); // the form post answers as it always did
                 }
+                done();
                 showState(objectID, result.dugg, result.count);
                 say(result.message, result.ok ? 'ok' : 'notice');
                 if (result.ok) {
