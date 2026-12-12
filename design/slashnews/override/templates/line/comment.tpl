@@ -1,12 +1,17 @@
 {* Comment - Line view - Slashdot style threaded comments *}
-{def $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )
-     $total_diggs=$total_count[0]
+{* The comment class has no diggs attribute on every installation: the score and the vote buttons only where it has *}
+{def $has_diggs=is_set( $node.data_map.diggs )
+     $total_count=array( 0 )
      $currentUserID=fetch( 'user', 'current_user' ).contentobject.id
      $current_node=false()
+     $depth=first_set( $indent, 0 )
 }
-{default $indent=0}
+{if $has_diggs}
+  {set $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )}
+{/if}
+{def $total_diggs=$total_count[0]}
 
-<li class="comment full contain comment-item" id="comment-{$node.node_id}" data-comment-id="{$node.node_id}" data-depth="{$indent}" style="margin-left: {$indent}rem;">
+<li class="comment full contain comment-item" id="comment-{$node.node_id}" data-comment-id="{$node.node_id}" data-depth="{$depth}" style="margin-left: {$depth}rem;">
   
   {* Comment wrapper - Slashdot .cw class *}
   <div class="cw">
@@ -22,6 +27,7 @@
       </div>
       <div class="details">
  {* Voting controls in left column *}
+  {if $has_diggs}
   {attribute_view_gui
     attribute=$node.data_map.diggs
     node=$node
@@ -29,6 +35,7 @@
     total_diggs=$total_diggs
     current_node=$current_node
     currentUserID=$currentUserID}
+  {/if}
       {def $user_submited=$node.data_map.author.content
              $user_submited_username=$user_submited
              $user_submited_node=$node.object.owner.main_node.url_alias}
@@ -82,80 +89,20 @@
     </div>*}
 
 
-  {def $childNodes = array()}
-  {def $fetch_limit = 460
-     $page_limit = 800
-     $page_limit_navigator = 6
-     $classes = array( 'comment' )
-     $children = array()
-     $childrenNodes = array()
-     $children_count = 0
-     $total_count=0
-     $total_diggs=0
-     $parent_node_id=$node.node_id
-     $child=false()
-
-}
-
-  {set $children=fetch( 'content', 'list', hash( 'parent_node_id', $parent_node_id,
-    'class_filter_type', 'include',
-    'class_filter_array', $classes,
-    'depth', 1,
-    'sort_by', array( array( 'attribute' false(), 382 ),
-    array( 'priority', false() ),
-    array( 'published', true() ) ),
-      'limit', $page_limit ) )
-     $children_count=fetch( content, 'list_count', hash( 'parent_node_id', $parent_node_id,
-    'depth', 1,
-    'class_filter_type', 'include',
-    'class_filter_array', $classes ) )}
-
-  {def $total_index=$counter|sum($view_parameters.offset)|sum(1)
-          $counter=1}
-
-  {if $children_count}
+  {* Replies: each one once, ten levels deep at most *}
+  {def $children=fetch( 'content', 'list', hash( 'parent_node_id', $node.node_id,
+                                                 'class_filter_type', 'include',
+                                                 'class_filter_array', array( 'comment' ),
+                                                 'depth', 1,
+                                                 'sort_by', array( array( 'priority', false() ), array( 'published', true() ) ),
+                                                 'limit', 800 ) )
+       $new_depth=$depth|inc()}
+  {if and( $children|count, $new_depth|le( 10 ) )}
     {foreach $children as $index => $child}
-      {def $childrenNodeIndex=$index|sum(1)}
-      {if is_object( $children[$childrenNodeIndex] )}
-        {if and( $total_index|ge(0), $counter|le($page_limit_navigator) )}
-          {def $new_indent=$indent|inc()}
-          {if $new_indent|le(10)}
-            {node_view_gui view=line content_node=$children[$childrenNodeIndex] current_node=$node index=$total_index indent=$new_indent}
-          {/if}
-          {undef $new_indent}
-        {/if}
-
-        {* {delimiter}
-      {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
-      {/delimiter} *}
-
-        {if $view_parameters.dir|eq('0')}
-          {if $view_parameters.offset|ne('')}
-            {set $counter=$counter|inc
-                                $total_index=$total_index|inc}
-          {else}
-            {set $counter=$counter|inc
-                                $total_index=$counter}
-          {/if}
-        {else}
-          {set $counter=$counter|inc
-                          $total_index=$total_index|dec}
-        {/if}
-      {/if}
-    {/foreach}
-  {else}
-  {/if}
-  {else}
-  {if $children_count}
-    {foreach $children as $index => $child}
-      {node_view_gui view=line content_node=$child current_node=$node index=$index indent=$child.depth|sub(6)}
-      {* {delimiter}
-      {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
-      {/delimiter} *}
+      {node_view_gui view=line content_node=$child current_node=$node index=$index indent=$new_depth}
     {/foreach}
   {/if}
-  {/if}
-
-  {undef $counter $children_count $children $total_index $indent}
+  {undef $children $new_depth}
 
 </li>
+{undef $has_diggs $total_count $total_diggs $currentUserID $current_node $depth}
