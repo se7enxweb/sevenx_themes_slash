@@ -131,3 +131,246 @@ table.slash-profile div.content-view-children {
     border-bottom: 0;
   }
 }
+
+/* ── Phones, tablets and zoomed screens ──────────────────────────────────────
+   Touch targets of at least 44 x 44 CSS px with 8 px between them, the header in rows, full-width content with
+   16 px padding and readable type, from 1023 px down (a tablet, or a desktop at 200 %). Wider screens keep the
+   desktop look. The selectors start with html body.hnd so they win over the !important rules of slash.css. */
+
+/* Story titles: arial with a sans-serif fallback (phones without Arial showed them in a serif font) */
+html body.hnd h2.story,
+html body.hnd h2.story span[id^="title-"],
+html body.hnd h2.story span[id^="title-"] a { font-family: Arial, Helvetica, "Liberation Sans", Roboto, sans-serif !important; }
+
+/* Dark mode: the comment list and the fine print above it kept a white box behind light text, and the byline's time
+   and department were dark grey on dark grey */
+html[data-theme="dark"] body.hnd div.border-rounded div.content-view-children,
+html[data-theme="dark"] body.hnd section#d2header aside.grid_24 { background-color: transparent !important; }
+html[data-theme="dark"] body.hnd div.story-byline time,
+html[data-theme="dark"] body.hnd div.story-byline span.dept-text { color: rgb(176, 176, 176) !important; }
+
+@media only screen and (max-width: 1023px) {
+  /* Story text in a readable size (it stays scalable with the font size setting) */
+  html body.hnd article.fhitem .body,
+  html body.hnd article.fhitem .body p,
+  html body.hnd article.fhitem .body div.p,
+  html body.hnd article.fhitem .body li { font-size: 0.9rem !important; line-height: 1.6 !important; }
+  html body.hnd article.fhitem .body div.p { padding-left: 16px !important; padding-right: 16px !important; }
+
+  /* Story header: the title uses the width, the category picture and the comment count sit on the right */
+  html body.hnd article.fhitem header { position: relative !important; }
+  html body.hnd article.fhitem h2.story { padding: 8px 116px 8px 16px !important; min-height: 60px; box-sizing: border-box; }
+  html body.hnd article.fhitem span.topic,
+  html body.hnd article[id^="firehose-"] span[id^="topic-"] {
+    position: absolute !important; top: 8px !important; right: 12px !important; bottom: auto !important; left: auto !important;
+    width: 44px !important; height: 44px !important; margin: 0 !important; padding: 0 !important; z-index: 1;
+  }
+  html body.hnd article.fhitem span.topic a { display: block !important; width: 44px !important; height: 44px !important; }
+  html body.hnd article.fhitem span.topic img { width: 44px !important; height: 44px !important; object-fit: contain; }
+  html body.hnd article.fhitem h2.story span.comment-bubble {
+    position: absolute !important; top: 8px !important; right: 64px !important; left: auto !important;
+    min-width: 44px !important; width: auto !important; height: 44px !important; padding: 0 !important; margin: 0 !important;
+    display: flex !important; box-sizing: border-box; line-height: 1 !important;
+  }
+  html body.hnd article.fhitem h2.story span.comment-bubble a {
+    display: flex !important; align-items: center; justify-content: center; width: 100%; min-width: 44px; height: 44px;
+    padding: 0 6px; box-sizing: border-box; font-size: 18px !important; line-height: 1 !important;
+  }
+  html body.hnd article.fhitem a.story-sourcelnk,
+  html body.hnd span[id^="title-"] span.extlnk.no a.story-sourcelnk {
+    display: inline-flex !important; align-items: center; min-height: 44px; margin: 4px 0 0 !important; padding: 0 4px !important;
+    font-size: 15px !important; line-height: 1.2 !important;
+  }
+
+  /* Byline: the filter icon, the vote buttons and the count are 44 px targets, 8 px apart */
+  html body.hnd div.story-byline { font-size: 16px !important; line-height: 1.75 !important; padding-left: 16px !important; padding-right: 16px !important; }
+  html body.hnd div.story-byline span.story-views { padding: 0 !important; margin: 0 8px 6px 0 !important; vertical-align: middle; }
+  html body.hnd div.story-byline span.story-views a { display: inline-flex !important; align-items: center; justify-content: center; width: 44px; height: 44px; }
+  html body.hnd div.story-byline div.voting-section { margin: 0 8px 6px 0 !important; vertical-align: middle; }
+  html body.hnd ul.article-digg { gap: 8px !important; }
+  html body.hnd ul.article-digg li { width: auto !important; height: auto !important; }
+  html body.hnd ul.article-digg a.article-up,
+  html body.hnd ul.article-digg a.article-down,
+  html body.hnd ul.article-digg a.article-undigg,
+  html body.hnd ul.article-digg a[id^="diggs-"],
+  html body.hnd ul.article-digg li > a {
+    width: 44px !important; height: 44px !important; min-width: 44px; box-sizing: border-box;
+    display: flex !important; align-items: center; justify-content: center;
+  }
+  html body.hnd div.story-byline span.vote-count { min-height: 44px; box-sizing: border-box; align-items: center; margin: 0 8px 6px 0 !important; vertical-align: middle; }
+
+  /* Paging: 44 px buttons that wrap, 8 px apart */
+  html body.hnd div.paginate div.menu2,
+  html body.hnd div#fh-paginate { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-items: center !important; gap: 8px !important; width: 100% !important; padding: 8px 16px !important; box-sizing: border-box; }
+  html body.hnd div.paginate div.menu2 a.prevnextbutact,
+  html body.hnd div.paginate div.menu2 a.prevnextbutdis,
+  html body.hnd div.paginate div.menu2 span.active,
+  html body.hnd div.paginate div.menu2 span > a,
+  html body.hnd div#fh-paginate a.prevnextbutact,
+  html body.hnd div#fh-paginate a.prevnextbutdis,
+  html body.hnd div#fh-paginate span.active,
+  html body.hnd div#fh-paginate span > a {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    min-width: 44px !important; min-height: 44px !important; padding: 0 12px !important; margin: 0 !important;
+    box-sizing: border-box; font-size: 18px !important; line-height: 1 !important;
+  }
+  html body.hnd div.paginate div.menu2 span,
+  html body.hnd div#fh-paginate span { padding: 0 !important; margin: 0 !important; }
+  html body.hnd div.paginate div.menu2 span.inactive.more,
+  html body.hnd div#fh-paginate span.inactive.more { display: none !important; }
+
+  /* Lists of categories and other headings with a link */
+  html body.hnd main h2:not(.story) > a,
+  html body.hnd main h3 > a { display: inline-flex !important; align-items: center; min-height: 44px; min-width: 44px; }
+  html body.hnd article.fhitem h2.story span.story-title > a { display: block !important; padding: 8px 0 !important; line-height: 28px !important; }
+  html body.hnd a.rss-icon { display: inline-flex !important; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+
+  /* A story page: breadcrumbs, moderation, the comment controls */
+  html body.hnd ul.breadcrumbs li.breadcrumb-item a.breadcrumb-link { display: inline-flex !important; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  html body.hnd div.form-check { display: flex !important; align-items: center; gap: 12px; min-height: 44px; margin: 0 !important; }
+  html body.hnd div.form-check input.form-check-input { width: 24px !important; height: 24px !important; margin: 0 !important; flex: 0 0 auto; }
+  html body.hnd div.form-check label { flex: 1 1 auto; min-height: 44px; display: flex; align-items: center; }
+  html body.hnd main .btn,
+  html body.hnd main input.btn,
+  html body.hnd main button.btn,
+  html body.hnd div.grid_14.widthauto a#d2loadall { display: inline-flex !important; align-items: center; justify-content: center; min-height: 44px !important; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; margin: 4px 8px 4px 0 !important; }
+  html body.hnd input.btn.btn-primary,
+  html body.hnd main input.btn { display: inline-block !important; height: 44px !important; min-height: 44px !important; }
+  html body.hnd div.grid_14.widthauto a#d2loadall { margin-left: 4px !important; }
+  html body.hnd div.border-rounded input.btn.btn-primary.button.new_comment { height: 44px !important; min-height: 44px !important; }
+  html body.hnd div.commentTop span.uid a { margin-left: 8px; min-width: 44px; justify-content: center; }
+  html body.hnd nav.grid_24 div.d1or2.grid_10,
+  html body.hnd div.d1or2.grid_10 div#d2out,
+  html body.hnd div#d2out div#d2act,
+  html body.hnd div#d2act div#gods,
+  html body.hnd div#bones { max-width: none !important; float: none !important; width: auto !important; margin-left: 0 !important; margin-right: 0 !important; position: static !important; }
+  html body.hnd nav.grid_24 div#gods div#bones { float: none !important; width: auto !important; max-width: none !important; clear: both; padding: 8px 0 !important; }
+  html body.hnd nav.grid_24 div.grid_14.widthauto { float: none !important; width: auto !important; }
+  html body.hnd div#bones div.ccw-count-container.grid_24 { position: static !important; flex-wrap: wrap; width: auto !important; margin: 0 !important; }
+  html body.hnd div#bones div.ccw-count-container.grid_24 span.ccw-count-text { width: auto !important; margin: 0 !important; white-space: nowrap; font-size: 14px !important; }
+  html body.hnd div#bones div.ccw-count-container { display: flex !important; justify-content: space-between; gap: 8px; float: none !important; width: auto !important; height: auto !important; }
+  html body.hnd div#bones div.ccw-count-container span.ccw-count-text { float: none !important; width: auto !important; line-height: 1.4 !important; }
+  html body.hnd div#slider-container { margin-top: 8px !important; }
+  html body.hnd div#slider-container input#comment-threshold-slider { height: 44px !important; margin: 0 !important; }
+  html body.hnd ul.besttabslist { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  html body.hnd ul.besttabslist li { margin: 0 !important; float: none !important; }
+  html body.hnd ul.besttabslist li a { display: inline-flex !important; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px !important; box-sizing: border-box; }
+  html body.hnd div.commentTop span.by a,
+  html body.hnd div.commentTop span.uid a,
+  html body.hnd div.commentTop span.otherdetails a,
+  html body.hnd h4 > a[id^="comment_link_"],
+  html body.hnd div.commentSub a,
+  html body.hnd a[id^="reply_link_"],
+  html body.hnd h3 a#report { display: inline-flex !important; align-items: center; min-height: 44px; }
+
+  /* Footer: the link list as 44 px targets that wrap; the footer in the page, not 1rem off to the left */
+  html body.hnd footer#ft { padding-top: 8px !important; left: 0 !important; margin-left: 0 !important; margin-right: 0 !important; float: none !important; width: auto !important; }
+  html body.hnd footer#ft nav { float: none !important; width: auto !important; }
+  html body.hnd footer#ft nav ul { display: flex !important; flex-wrap: wrap; gap: 8px; padding: 8px 16px !important; margin: 0 !important; }
+  html body.hnd footer#ft nav ul li { margin: 0 !important; padding: 0 !important; }
+  html body.hnd footer#ft nav ul li a { display: inline-flex !important; align-items: center; min-height: 44px; padding: 0 10px !important; font-size: 15px !important; box-sizing: border-box; }
+  html body.hnd footer#fhft a { display: inline-flex; align-items: center; min-height: 44px; }
+  html body.hnd footer.footer-main div.tright { text-align: center !important; float: none !important; width: auto !important; padding-left: 16px !important; padding-right: 16px !important; font-size: 15px !important; line-height: 1.6 !important; }
+  html body.hnd footer.footer-main div.tright a { display: inline-flex; align-items: center; min-height: 44px; }
+  html body.hnd aside.fortune-wrap { margin-left: 16px !important; margin-right: 16px !important; max-width: none !important; width: auto !important; }
+
+  /* The settings and back-to-top buttons sit at the bottom right, above each other, clear of the content */
+  html body.hnd div.settings-dock { top: auto !important; bottom: 76px !important; left: auto !important; right: 12px !important; transform: none !important; padding: 2px !important; }
+  html body.hnd div.settings-dock button#openSettings { width: 44px !important; height: 44px !important; margin: 0 !important; }
+  html body.hnd button.scroll-to-top { right: 12px !important; bottom: 16px !important; width: 48px !important; height: 48px !important; }
+
+  /* The user's links and the dark mode button: 44 px targets, 8 px apart */
+  html body.hnd div#main-top-nav-wrapper ul.user-access { gap: 8px !important; }
+  html body.hnd ul.user-access li { min-height: 0 !important; }
+  html body.hnd ul.user-access li > a,
+  html body.hnd ul.user-access li > form > a,
+  html body.hnd ul.user-access button.dark-mode-btn {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    min-width: 44px !important; min-height: 44px !important; width: auto !important; height: 44px !important;
+    padding: 0 8px !important; box-sizing: border-box; line-height: 1 !important;
+  }
+  html body.hnd ul.user-access button.dark-mode-btn { margin-left: 4px !important; }
+  html body.hnd div.container div.nav-wrap { height: auto !important; min-height: 56px; align-items: center !important; }
+  html body.hnd div.nav-wrap nav.nav-primary,
+  html body.hnd div.nav-wrap nav.nav-user { align-items: center !important; }
+  html body.hnd div#main-top-nav-wrapper ul.user-access { margin-left: 8px !important; }
+  html body.hnd ul.nav-site a { display: flex !important; align-items: center; min-height: 44px; box-sizing: border-box; }
+  html body.hnd div.logo a { display: flex !important; align-items: center !important; min-height: 44px; }
+  html body.hnd form#search input#sitesearch { height: 48px !important; font-size: 16px !important; padding-right: 52px !important; }
+  html body.hnd form#search button.btn.icon-search { width: 44px !important; height: 44px !important; right: 2px !important; }
+}
+
+/* Topics row on a tablet: one line of 44 px links that scrolls sideways inside itself */
+@media only screen and (min-width: 601px) and (max-width: 1023px) {
+  html body.hnd div.nav-secondary-wrap { display: flex !important; align-items: center; gap: 8px; overflow-x: auto !important; overflow-y: hidden; -webkit-overflow-scrolling: touch; height: auto !important; padding: 8px 8px 4px !important; box-sizing: border-box; }
+  html body.hnd div.nav-secondary-wrap nav.nav-secondary,
+  html body.hnd div.nav-secondary-wrap nav.nav-social { position: static !important; flex: 0 0 auto; margin: 0 !important; float: none !important; width: auto !important; }
+  html body.hnd div.nav-secondary-wrap nav.nav-social { margin-left: auto !important; }
+  html body.hnd nav.nav-secondary ul,
+  html body.hnd nav.nav-social ul { display: flex !important; flex-wrap: nowrap !important; gap: 8px !important; align-items: center; margin: 0 !important; }
+  html body.hnd nav.nav-secondary ul li,
+  html body.hnd nav.nav-social ul li { flex: 0 0 auto; margin: 0 !important; padding: 0 !important; }
+  html body.hnd nav.nav-secondary ul li a,
+  html body.hnd nav.nav-social ul li a { display: inline-flex !important; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 10px !important; white-space: nowrap; box-sizing: border-box; }
+}
+
+/* Phones, tablets and 200 % zoom: the header in rows (logo and the user's links; the site links; search) */
+@media only screen and (max-width: 1023px) {
+  html body.hnd div.container div.nav-wrap {
+    display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px !important;
+    overflow: visible !important; padding: 4px 12px 12px !important; box-sizing: border-box; height: auto !important; min-height: 0 !important;
+  }
+  html body.hnd div.nav-wrap nav.nav-primary,
+  html body.hnd div.nav-wrap nav.nav-user,
+  html body.hnd nav.nav-user div#main-top-nav-wrapper { display: contents !important; }
+  html body.hnd nav.nav-primary div.logo { order: 1; flex: 1 1 auto; min-height: 44px; display: flex !important; align-items: center; padding: 0 !important; margin: 0 !important; line-height: 1 !important; }
+  html body.hnd div.logo a { min-height: 44px; align-items: center !important; padding: 0 !important; }
+  html body.hnd div.logo span { padding-top: 0 !important; font-size: 22px !important; line-height: 1 !important; }
+  html body.hnd div.container div.nav-wrap::after { content: ""; order: 2; flex: 0 0 100%; height: 0; }
+  html body.hnd div#main-top-nav-wrapper ul.user-access { order: 2; margin: 0 0 0 auto !important; display: flex !important; flex-wrap: wrap; justify-content: flex-end; min-height: 0 !important; }
+
+  /* Site links: a row of four, icon above the label */
+  html body.hnd nav.nav-primary ul.nav-site {
+    order: 3; flex: 1 1 100% !important; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px !important;
+    margin: 0 !important; padding: 0 !important; width: 100% !important;
+  }
+  html body.hnd ul.nav-site li { display: block !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  html body.hnd ul.nav-site li.firehose-menu { display: none !important; }
+  html body.hnd nav.nav-primary ul.nav-site a {
+    display: flex !important; flex-direction: column; align-items: center !important; justify-content: center !important; gap: 4px;
+    min-height: 52px !important; padding: 6px 2px !important; border-radius: 6px; background: rgba(255, 255, 255, 0.1);
+    text-align: center; box-sizing: border-box; border: 0 !important;
+  }
+  html body.hnd ul.nav-site a i,
+  html body.hnd ul.nav-site i.icon-book,
+  html body.hnd ul.nav-site i.icon-chart-bar,
+  html body.hnd ul.nav-site i.icon-comment,
+  html body.hnd ul.nav-site i.icon-folder { display: block !important; font-size: 18px !important; line-height: 1 !important; padding: 0 !important; margin: 0 !important; }
+  html body.hnd ul.nav-site a span { display: block !important; font-size: 13px !important; line-height: 1.1 !important; padding: 0 !important; white-space: nowrap; }
+
+  /* Search across the width, the submit button beside it */
+  html body.hnd div#main-top-nav-wrapper form#search {
+    order: 4; flex: 1 1 200px; display: flex !important; float: none !important; position: relative; margin: 0 !important; padding: 0 !important; min-height: 48px !important; width: auto !important;
+  }
+  html body.hnd form#search div.form-group,
+  html body.hnd form#search div.input-group { display: block !important; flex: 1 1 auto; width: 100% !important; margin: 0 !important; padding: 0 !important; line-height: normal !important; font-size: 16px !important; }
+  html body.hnd form#search input#sitesearch,
+  html body.hnd div.input-group input#sitesearch { width: 100% !important; height: 48px !important; font-size: 16px !important; padding: 0 56px 0 12px !important; box-sizing: border-box; border-radius: 6px; }
+  html body.hnd form#search button.btn.icon-search { width: 44px !important; height: 44px !important; right: 2px !important; font-size: 18px; }
+  html body.hnd nav.nav-primary > form,
+  html body.hnd nav.nav-primary > a.btn { order: 5; flex: 0 0 auto; margin: 0 !important; }
+  html body.hnd nav.nav-primary > form .btn,
+  html body.hnd nav.nav-primary > a.btn { min-height: 48px; display: inline-flex !important; align-items: center; padding: 0 16px !important; }
+
+  /* Content: full width with 16 px on the sides */
+  html body.hnd div.container ul.breadcrumbs { padding-left: 16px !important; padding-right: 16px !important; }
+  html body.hnd div#firehose-message-tray { padding-left: 16px !important; padding-right: 16px !important; box-sizing: border-box; }
+}
+
+/* From 601 px: the site links and the search share the second row */
+@media only screen and (min-width: 601px) and (max-width: 1023px) {
+  html body.hnd nav.nav-primary ul.nav-site { flex: 0 0 auto !important; width: auto !important; grid-template-columns: repeat(4, auto); }
+  html body.hnd nav.nav-primary ul.nav-site a { flex-direction: row; gap: 8px; min-height: 48px !important; padding: 0 14px !important; }
+  html body.hnd ul.nav-site a span { font-size: 15px !important; }
+  html body.hnd div#main-top-nav-wrapper form#search { flex: 1 1 220px; }
+}
