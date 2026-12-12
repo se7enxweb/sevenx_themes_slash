@@ -12,6 +12,9 @@
 - Fixed: Story titles fall back to a sans-serif font where Arial is missing (Android showed them in a serif font).
 - Fixed: In dark mode the comment list and the fine print above it lose the white box behind their light text, and
   the byline's time and department are readable.
+- Fixed: A comment's line view reads the diggs attribute only where the comment class has it (it logged "No such
+  attribute" for every comment), and shows each reply once: an unclosed {default} and a stray {else} made two loops
+  render the replies, so one appeared twice and the first could be left out.
 
 ## 0.0.1.1 (2026-12-12)
 
