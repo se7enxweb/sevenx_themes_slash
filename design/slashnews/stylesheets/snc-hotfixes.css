@@ -302,9 +302,9 @@ html[data-theme="dark"] body.hnd div.story-byline span.dept-text { color: rgb(17
 
 /* Topics row on a tablet: one line of 44 px links that scrolls sideways inside itself */
 @media only screen and (min-width: 601px) and (max-width: 1023px) {
-  html body.hnd div.nav-secondary-wrap { display: flex !important; align-items: center; gap: 8px; overflow-x: auto !important; overflow-y: hidden; -webkit-overflow-scrolling: touch; height: auto !important; padding: 8px 8px 4px !important; box-sizing: border-box; }
-  html body.hnd div.nav-secondary-wrap nav.nav-secondary,
-  html body.hnd div.nav-secondary-wrap nav.nav-social { position: static !important; flex: 0 0 auto; margin: 0 !important; float: none !important; width: auto !important; }
+  html body.hnd div.container div.nav-secondary-wrap { display: flex !important; align-items: center; gap: 8px; overflow-x: auto !important; overflow-y: hidden; -webkit-overflow-scrolling: touch; height: auto !important; padding: 8px 8px 4px !important; box-sizing: border-box; }
+  html body.hnd div.container div.nav-secondary-wrap nav.nav-secondary,
+  html body.hnd div.container div.nav-secondary-wrap nav.nav-social { position: static !important; flex: 0 0 auto; margin: 0 !important; float: none !important; width: auto !important; }
   html body.hnd div.nav-secondary-wrap nav.nav-social { margin-left: auto !important; }
   html body.hnd nav.nav-secondary ul,
   html body.hnd nav.nav-social ul { display: flex !important; flex-wrap: nowrap !important; gap: 8px !important; align-items: center; margin: 0 !important; }
