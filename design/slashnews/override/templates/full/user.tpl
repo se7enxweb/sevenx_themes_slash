@@ -38,28 +38,28 @@
                 {/if}
               </div>
 
-              <table class="table table-bordered">
+              <table class="table table-bordered slash-profile">
                 <tbody>
                   <tr>
-                    <th style="width: 10rem">Name</th>
+                    <th>Name</th>
                     <td>{$node.data_map.first_name.content|wash} {$node.data_map.last_name.content|wash}</td>
                   </tr>
                   <tr>
-                    <th style="width: 10rem">Username</th>
+                    <th>Username</th>
                     <td>{$node.data_map.user_account.content.login}</td>
                   </tr>
                   <tr>
-                    <th style="width: 10rem">Joined at</th>
+                    <th>Joined at</th>
                     <td>
-                      {$node.data_map.user_account.content.contentobject.published|datetime( 'custom', '%Y/%m/%d @ %h:%i %a' )}
+                      {$node.data_map.user_account.content.contentobject.published|datetime( 'custom', '%Y/%m/%d @ %h:%i %a' )}</td>
                   </tr>
                   {*                  <tr>
-                        <th style="width: 10rem">Email</th>
+                        <th>Email</th>
                         <td></td>
                       </tr>
                       *}
                   <tr>
-                    <th style="width: 10rem">About</th>
+                    <th>About</th>
                     <td>{if $node.object.data_map.signature.has_content}
                         <div class="attribute-short">
                           {attribute_view_gui attribute=$node.data_map.signature}
@@ -77,8 +77,8 @@
                     </tr>
                   {/if}
                   <tr>
-                    <th style="width: 10rem">Links</th>
-                    <td colspan="2">
+                    <th>Links</th>
+                    <td>
                       <a href={concat( $node.url_alias,'/submitted')|ezurl} class="link">submissions</a> |
                       <a href={concat( $node.url_alias,'/diggs')|ezurl} class="link">upvoted</a>
                       {* | <a href={concat( $node.url_alias,'/comments')|ezurl}} class="link">comments</a> *}
@@ -139,9 +139,9 @@
                                     item_count=$children_count
                                     view_parameters=$view_parameters
                                     item_limit=$page_limit}
-                      {/if}
-                    </td>
-                  </tr>
+                      </td>
+                    </tr>
+                  {/if}
                 </tbody>
               </table>
             </div>

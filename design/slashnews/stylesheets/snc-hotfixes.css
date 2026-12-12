@@ -64,3 +64,70 @@ a.rss-icon img {
   width: 30px;
   height: auto;
 }
+
+/* ── Story lines outside the front page list ─────────────────────────────────
+   A story line is an <article class="... article ..."> and main.css makes every .article a flex row, so outside
+   #firehoselist (a member's profile, any other list) the description stood beside the title box and pushed out to
+   the right of its column. A story line is a block everywhere, and nothing in it may be wider than its column. */
+article.fhitem-story {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+article.fhitem-story header,
+article.fhitem-story .body,
+article.fhitem-story .story-title,
+article.fhitem-story .story-byline,
+div#comments,
+div.commentBody,
+div.content-view-full div.attribute-long,
+div.content-view-full div.attribute-short {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+article.fhitem-story .body img,
+article.fhitem-story .body iframe,
+article.fhitem-story .body video {
+  max-width: 100%;
+  height: auto;
+}
+article.fhitem-story .body pre,
+div.commentBody pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* ── A member's profile (full/user.tpl) ──────────────────────────────────────
+   The table keeps to the card's width: a fixed label column, the rest for the value and the submitted stories. On
+   narrow screens each label sits above its value. */
+table.slash-profile {
+  width: 100%;
+  table-layout: fixed;
+}
+table.slash-profile th {
+  width: 10rem;
+}
+table.slash-profile td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+table.slash-profile div.content-view-children {
+  min-width: 0;
+  max-width: 100%;
+}
+@media only screen and (max-width: 639px) {
+  table.slash-profile,
+  table.slash-profile tbody,
+  table.slash-profile tr,
+  table.slash-profile th,
+  table.slash-profile td {
+    display: block;
+    width: auto;
+  }
+  table.slash-profile th {
+    border-bottom: 0;
+  }
+}
