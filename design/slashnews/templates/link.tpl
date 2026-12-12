@@ -5,6 +5,12 @@
 <link rel="Top" href={"/"|ezurl} title="{$site_title}">
 <link rel="Search" href={"content/advancedsearch"|ezurl} title="{'Search %sitetitle'|i18n('design/standard/layout',,hash('%sitetitle',$site.title))|wash}">
 <link rel="Shortcut icon" href={"favicon/favicon.ico"|ezimage} type="image/x-icon">
+<link rel="icon" type="image/png" sizes="32x32" href={"favicon/favicon-32x32.png"|ezimage}>
+<link rel="icon" type="image/png" sizes="16x16" href={"favicon/favicon-16x16.png"|ezimage}>
+<link rel="apple-touch-icon" sizes="180x180" href={"favicon/apple-icon-180x180.png"|ezimage}>
+<link rel="manifest" href={"favicon/manifest.json"|ezimage}>
+<meta name="msapplication-config" content={"favicon/browserconfig.xml"|ezimage}>
+<meta name="theme-color" content="#006666">
 <link rel="Copyright" href={"/ezinfo/copyright"|ezurl}>
 <link rel="Author" href={"/ezinfo/about"|ezurl}>
 
