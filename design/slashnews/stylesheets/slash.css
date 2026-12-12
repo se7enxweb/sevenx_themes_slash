@@ -1477,11 +1477,19 @@ div.content-view-children div#fh-paginate a.prevnextbutact, div.content-view-chi
 }
 div.content-view-children div#fh-paginate span { padding-left: 10px !important; padding-right: 10px !important; }
 
-/* The category picture of a story (story page and lists): on the left of the story header, before the title, inside
-   the column at every width (owner 2026-12-11) */
+/* The category picture of a story (story page and lists): on the right of the story header as in the earlier design,
+   padded in from the edge so it is always fully inside the column at every width (owner 2026-12-11) */
 :root article[id^="firehose-"] header span.topic[id^="topic-"] {
-  position: static !important; float: left !important; top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
-  display: block !important; width: 40px !important; height: 40px !important; max-width: 40px; margin: 8px 10px 6px 10px !important; overflow: hidden;
+  position: static !important; float: right !important; top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+  display: block !important; width: 40px !important; height: 40px !important; max-width: 40px; margin: 8px 12px 6px 10px !important; overflow: hidden;
 }
 :root article[id^="firehose-"] header span.topic[id^="topic-"] img { width: 40px !important; height: 40px !important; max-width: 40px; display: block; }
 :root article[id^="firehose-"] header { overflow: hidden; }
+
+/* No sideways scrolling on narrow screens: a long story title in the breadcrumb wraps, long links in a story wrap, and
+   the comment threshold slider stays inside the column (owner 2026-12-11) */
+:root .breadcrumb-item, :root .breadcrumb-text { white-space: normal !important; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+:root article[id^="firehose-"] a { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  :root #bones.grid_12, :root #slider-container, :root #comment-threshold-slider { width: 100% !important; max-width: 100% !important; box-sizing: border-box; margin-left: 0 !important; float: none !important; }
+}
