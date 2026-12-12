@@ -13,8 +13,8 @@ CSSFileList[]=slash.css
 CSSFileList[]=snc-hotfixes.css
 
 [JavaScriptSettings]
+# javascript/main.js is not in this list: the pagelayout loads it with defer
 JavaScriptList[]=tools/ezjsselection.js
 JavaScriptList[]=ezjsc::jquery
 JavaScriptList[]=jquery.magnific-popup.js
-JavaScriptList[]=main.js
 */ ?>

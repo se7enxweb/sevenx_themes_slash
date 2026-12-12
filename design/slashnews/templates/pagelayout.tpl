@@ -39,10 +39,9 @@
   <link rel="alternate" title="RSS feed" href={ezini( 'SlashThemeSettings', 'MainFeedURL', 'slash.ini' )|ezurl} type="application/atom+xml">
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 
-  <!-- google fonts  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Inter, served with the design (fonts/inter, SIL Open Font License), declared in slash.css with font-display: swap;
+       the Latin part is preloaded so the text does not wait for the stylesheet -->
+  <link rel="preload" href={"fonts/inter/inter-latin-var.woff2"|ezdesign} as="font" type="font/woff2" crossorigin>
   {*<!-- splide -->
     <link rel="stylesheet" href={"javascript/splide/css/splide.min.css"|ezdesign()} >*}
   <!-- custom styles -->
@@ -252,7 +251,13 @@
   <!-- JavaScript -->
   <script src={"javascript/main.js"|ezdesign} defer></script>
   <!-- Google tag (gtag.js) -->
-  {'false'|bc_ga_urchin()}
+  {* Google Analytics: the configuration (bcwebsitestatistics' own script, deferred); javascript/main.js fetches
+     gtag.js itself once the page has loaded, so the 180 KB library never holds the page up. None without an account. *}
+  {def $slash_ga_id=ezini( 'BCWebsiteStatisticsSettings', 'Urchin', 'bcwebsitestatistics.ini' )}
+  {if and( $slash_ga_id, $slash_ga_id|ne( 'disabled' ), ezini( 'BCWebsiteStatisticsSettings', 'PageSubmit', 'bcwebsitestatistics.ini' )|eq( 'enabled' ) )}
+  <script src={"javascript/bcwebsitestatistics_gtag.js"|ezdesign} data-bc-ga-id="{$slash_ga_id|wash}" defer></script>
+  {/if}
+  {undef $slash_ga_id}
   <!-- Footer area: END -->
   {/cache-block}
   {* This comment will be replaced with actual debug report (if debug is on). *}

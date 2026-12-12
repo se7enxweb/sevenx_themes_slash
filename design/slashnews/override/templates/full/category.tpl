@@ -144,7 +144,7 @@
               {def $cat_hdr_img_obj = fetch('content', 'object', hash('object_id', $cat_hdr_img_rel.0.contentobject_id))}
               {if and($cat_hdr_img_obj, $cat_hdr_img_obj.data_map.image.has_content)}
                 <div class="category-header-icon" style="margin: 0.25rem 0 0.5rem 0; padding: 0;">
-                  <img src={$cat_hdr_img_obj.data_map.image.content.small.url|ezurl} alt="{$node.name|wash}" style="max-width: 48px; max-height: 48px; width: auto; height: auto; display: block;">
+                  <img src={$cat_hdr_img_obj.data_map.image.content.small.url|ezurl} width="{$cat_hdr_img_obj.data_map.image.content.small.width}" height="{$cat_hdr_img_obj.data_map.image.content.small.height}" alt="{$node.name|wash}" style="max-width: 48px; max-height: 48px; width: auto; height: auto; display: block;" loading="lazy" decoding="async">
                 </div>
               {/if}
               {undef $cat_hdr_img_obj}
@@ -175,7 +175,7 @@
                                 {if $cat_img_relations|count|gt(0)}
                                   {def $cat_img_obj = fetch('content', 'object', hash('object_id', $cat_img_relations.0.contentobject_id))}
                                   {if and($cat_img_obj, $cat_img_obj.data_map.image.has_content)}
-                                    <img src={$cat_img_obj.data_map.image.content.medium.url|ezurl} alt="{$child.name|wash}" style="max-width: 64px; max-height: 64px; width: auto; height: auto; display: block; object-fit: contain;">
+                                    <img src={$cat_img_obj.data_map.image.content.medium.url|ezurl} width="{$cat_img_obj.data_map.image.content.medium.width}" height="{$cat_img_obj.data_map.image.content.medium.height}" alt="{$child.name|wash}" style="max-width: 64px; max-height: 64px; width: auto; height: auto; display: block; object-fit: contain;" loading="lazy" decoding="async">
                                     {set $cat_img_shown = true()}
                                   {/if}
                                   {undef $cat_img_obj}
@@ -184,7 +184,7 @@
                               {/if}
                               {* Generic fallback only if no image was found *}
                               {if $cat_img_shown|not}
-                                <img src={"category-default.svg"|ezimage} width="64" height="64" alt="{$child.name|wash}" title="{$child.name|wash}" style="background: #f0f0f0; border-radius: 4px; display: block;">
+                                <img src={"category-default.svg"|ezimage} width="64" height="64" alt="{$child.name|wash}" title="{$child.name|wash}" style="background: #f0f0f0; border-radius: 4px; display: block;" loading="lazy" decoding="async">
                               {/if}
                               {undef $cat_img_shown}
                             </a>
@@ -231,7 +231,7 @@
                                    $rssfeed_url = concat( '/rss/feed/', $rssfeed_uri )}
                               <div class="rss-icon-wrap" style="text-align: center;">
                                 <a href={$rssfeed_url|ezurl} title="{$rssfeed_alt_text}" class="rss-icon">
-                                  <img src={"logos/brands/rss_feed_page_icon.png"|ezimage} height="30rem" width="30rem" alt="{$rssfeed_alt_text}" title="{$rssfeed_alt_text}" />
+                                  <img src={"logos/brands/rss_feed_page_icon.png"|ezimage} height="30rem" width="30rem" alt="{$rssfeed_alt_text}" title="{$rssfeed_alt_text}" loading="lazy" decoding="async" />
                                 </a>
                               </div>
                             {/if}
@@ -306,7 +306,7 @@
                         </h2>
                         {if $cat_img_rel}
                           <div class="category-header-icon" style="flex-shrink: 0; align-self: flex-start; border: 2px solid var(--border-accent, #ccc); padding: 0.5rem; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                            <img src={$cat_img_obj.data_map.image.content.medium.url|ezurl} alt="{$node.name|wash}" style="max-width: 64px; max-height: 64px; width: auto; height: auto; display: block; object-fit: contain;">
+                            <img src={$cat_img_obj.data_map.image.content.medium.url|ezurl} width="{$cat_img_obj.data_map.image.content.medium.width}" height="{$cat_img_obj.data_map.image.content.medium.height}" alt="{$node.name|wash}" style="max-width: 64px; max-height: 64px; width: auto; height: auto; display: block; object-fit: contain;" loading="lazy" decoding="async">
                           </div>
                         {/if}
                         {undef $cat_img_rel
@@ -320,7 +320,7 @@
                                $rssfeed_url = concat( '/rss/feed/', $rssfeed_uri )}
                           <a href={$rssfeed_url|ezurl} title="{$rssfeed_alt_text}" class="rss-icon">
                             <img src={"logos/brands/rss_feed_page_icon.png"|ezimage} alt="{$rssfeed_alt_text}"
-                              title="{$rssfeed_alt_text}" />
+                              title="{$rssfeed_alt_text}" loading="lazy" decoding="async" />
                           </a>
                         {/if}
                       </div>

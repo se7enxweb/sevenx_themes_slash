@@ -39,7 +39,7 @@
 						{def $cat_img_obj = fetch('content', 'object', hash('object_id', $cat_img_relations.0.contentobject_id))}
 						{if and($cat_img_obj, $cat_img_obj.data_map.image.has_content)}
 							{def $cat_img_alias = $cat_img_obj.data_map.image.content.medium}
-							<img src="{$cat_img_alias.url|ezroot(no)}" width="{$cat_img_alias.width}" height="{$cat_img_alias.height}" alt="{$node.parent.name|wash}" title="{$node.parent.name|wash}">
+							<img src="{$cat_img_alias.url|ezroot(no)}" width="{$cat_img_alias.width}" height="{$cat_img_alias.height}" alt="{$node.parent.name|wash}" title="{$node.parent.name|wash}" loading="lazy" decoding="async">
 							{set $cat_img_shown = true()}
 							{undef $cat_img_alias}
 						{/if}
@@ -49,7 +49,7 @@
 				{/if}
 				{* Fallback to default image if no category image found *}
 				{if not($cat_img_shown)}
-					<img src={"category-default.svg"|ezimage} width="64" height="64" alt="{$node.parent.name|wash}" title="{$node.parent.name|wash}">
+					<img src={"category-default.svg"|ezimage} width="64" height="64" alt="{$node.parent.name|wash}" title="{$node.parent.name|wash}" loading="lazy" decoding="async">
 				{/if}
 				{undef $cat_img_shown}
 			</a>
