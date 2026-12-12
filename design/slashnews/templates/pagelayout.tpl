@@ -48,6 +48,8 @@
     <link rel="stylesheet" href={"javascript/splide/css/splide.min.css"|ezdesign()} >*}
   <!-- custom styles -->
   {include uri='design:page_head_style.tpl'}
+  {* the vote without a page reload, in the packed scripts of the page *}
+  {ezscript_require( 'slash_vote.js' )}
   {include uri='design:page_head_script.tpl'}
 </head>
 {* To simplify IE css targeting. IE9 conforms, so threat as rest *}

@@ -1524,3 +1524,24 @@ div.content-view-children div#fh-paginate span { padding-left: 10px !important; 
 .slash-yt-play:hover .slash-yt-button, .slash-yt-play:focus-visible .slash-yt-button { background: #f00; }
 .slash-yt-play:focus-visible { outline: 3px solid var(--primary-color, #ff6600); outline-offset: 2px; }
 .slash-yt iframe { max-width: 100%; border: 0; }
+
+/* The vote without a page reload (javascript/slash_vote.js, content/datatype/collect/ezdiggboxoption.tpl).
+   With JavaScript the arrows are links; without it the <noscript> buttons post the form. */
+html:not(.slash-js) ul.article-digg a.slash-vote-js { display: none !important; }
+ul.article-digg button.slash-vote-nojs { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--accent-muted); cursor: pointer; font: inherit; }
+ul.article-digg button.slash-vote-nojs:hover { color: var(--accent-primary); }
+html.slash-js ul.article-digg a.article-down { color: var(--accent-primary); }
+form[data-slash-vote].is-pending ul.article-digg a.slash-vote-js { opacity: .5; pointer-events: none; }
+form[data-slash-vote] ul.article-digg a.slash-vote-js:focus-visible,
+ul.article-digg button.slash-vote-nojs:focus-visible { outline: 3px solid var(--primary-color, #ff6600); outline-offset: 2px; }
+#firehoselist > article.slash-moving { position: relative; z-index: 1; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+#firehoselist > article.slash-voted { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; box-shadow: 0 0 0 2px var(--primary-color, #ff6600); border-radius: 6px; }
+#firehoselist > article.slash-entering { animation: slash-vote-enter .35s ease-out; }
+@keyframes slash-vote-enter { from { opacity: 0; } to { opacity: 1; } }
+.slash-vote-status { position: fixed; left: 50%; bottom: 16px; z-index: 1000; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 6px; background: rgb(33, 33, 33); color: rgb(255, 255, 255); font-size: 15px; line-height: 1.4; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s; }
+.slash-vote-status.is-visible { opacity: 1; transform: translate(-50%, 0); }
+[data-theme="dark"] .slash-vote-status { background: rgb(240, 240, 240); color: rgb(17, 17, 17); }
+@media (prefers-reduced-motion: reduce) {
+  #firehoselist > article.slash-moving, #firehoselist > article.slash-voted, .slash-vote-status { transition: none; }
+  #firehoselist > article.slash-entering { animation: none; }
+}
