@@ -38,7 +38,7 @@
 </ul>
 {* Determine if we're in a valid category context for submission *}
 {def $categories_node_id = 687
-     $images_node = fetch('content', 'node', hash('node_id', fetch('content', 'node', hash('node_path', '/c/images')).node_id))
+     $images_node = fetch('content', 'node', hash('node_path', 'c/images'))
      $images_node_id = cond(is_set($images_node.node_id), $images_node.node_id, 0)
      $is_in_category = and(is_set($current_node.path_array), 
                            $current_node.path_array|contains($categories_node_id),

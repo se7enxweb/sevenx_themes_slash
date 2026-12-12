@@ -1,7 +1,9 @@
 {* Story - Full view *}
 
 {*def    $image_variation=ezini( 'LightboxSettings' , 'FullImageSize' , 'lightbox.ini' )*}
-{set-block scope=root variable=cache_ttl}0{/set-block}
+{* the same page for every anonymous reader: kept 5 minutes; signed-in readers get their own header links and
+   vote buttons (pagelayout), so their pages are never kept in a copy shared by a role *}
+{if fetch( 'user', 'current_user' ).is_logged_in}{set-block scope=root variable=cache_ttl}0{/set-block}{else}{set-block scope=root variable=cache_ttl}300{/set-block}{/if}
 {def $total_count=fetch( 'contextual', 'collected_digg_info_count_list', hash( 'object_attribute_id', $node.data_map.diggs.id ) )
      $total_diggs=$total_count[0]
      $currentUserID=fetch( 'user', 'current_user' ).contentobject.id

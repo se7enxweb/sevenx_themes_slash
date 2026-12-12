@@ -10,14 +10,19 @@
      $comments_href=''
      $redirect_up='/'
      $redirect_dn='/'}
-{if $display_current_node.parent.node_id|ne( 687 )}
+{if $display_current_node.parent_node_id|ne( 687 )}
   {set $comments_href=concat("/contextual/diggcollectedinfo/", $display_node.node_id, "/")|ezurl()}
 {else}
   {set $comments_href=concat($display_node.url_alias, "/")|ezurl()}
 {/if}
-{if and( $display_current_node.node_id|ne( 707 ), $display_node.parent.parent.node_id|eq( 687 ) )}
-  {set $redirect_up=$display_node.url_alias|ezurl('no')
-       $redirect_dn=$display_node.parent.url_alias|ezurl('no')}
+{if $display_current_node.node_id|ne( 707 )}
+  {* the parent fetched once (each .parent asks the database again) *}
+  {def $vote_parent=$display_node.parent}
+  {if $vote_parent.parent_node_id|eq( 687 )}
+    {set $redirect_up=$display_node.url_alias|ezurl('no')
+         $redirect_dn=$vote_parent.url_alias|ezurl('no')}
+  {/if}
+  {undef $vote_parent}
 {/if}
 <form method="post" action={"contextual/action"|ezurl} name="digg{$display_node.node_id}" id="digg{$display_node.node_id}">
   <input type="hidden" name="ContentNodeID" value="{$display_node.node_id}">

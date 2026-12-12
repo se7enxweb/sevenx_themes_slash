@@ -117,7 +117,6 @@
     {foreach $children as $index => $child}
       {def $childrenNodeIndex=$index|sum(1)}
       {if is_object( $children[$childrenNodeIndex] )}
-        {cache-block keys=$children[$childrenNodeIndex]}
         {if and( $total_index|ge(0), $counter|le($page_limit_navigator) )}
           {def $new_indent=$indent|inc()}
           {if $new_indent|le(10)}
@@ -125,7 +124,6 @@
           {/if}
           {undef $new_indent}
         {/if}
-        {/cache-block}
 
         {* {delimiter}
       {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
@@ -150,9 +148,7 @@
   {else}
   {if $children_count}
     {foreach $children as $index => $child}
-      {cache-block keys=$child}
       {node_view_gui view=line content_node=$child current_node=$node index=$index indent=$child.depth|sub(6)}
-      {/cache-block}
       {* {delimiter}
       {include uri='design:content/datatype/view/ezxmltags/separator.tpl'}
       {/delimiter} *}
