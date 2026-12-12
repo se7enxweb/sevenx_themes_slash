@@ -149,6 +149,16 @@ html[data-theme="dark"] body.hnd section#d2header aside.grid_24 { background-col
 html[data-theme="dark"] body.hnd div.story-byline time,
 html[data-theme="dark"] body.hnd div.story-byline span.dept-text { color: rgb(176, 176, 176) !important; }
 
+/* Dark mode: in the welcome text above the story lists the italic words took the color meant for icons (an <i>
+   rule), dark grey on the dark tray; they keep the tray's text color */
+html[data-theme="dark"] body.hnd div#firehose-message-tray p i,
+html[data-theme="dark"] body.hnd div#firehose-message-tray p b,
+html[data-theme="dark"] body.hnd div#firehose-message-tray p u { color: inherit !important; }
+
+/* The discussion button draws its five-pointed star as an SVG in the text color (the character U+26E7 is missing in
+   many fonts and showed as an empty box) */
+html body.hnd ul.article-digg a.article-icon svg { display: block; flex: 0 0 auto; }
+
 @media only screen and (max-width: 1023px) {
   /* Story text in a readable size (it stays scalable with the font size setting) */
   html body.hnd article.fhitem .body,

@@ -44,14 +44,18 @@
       </li>
       <li>
         <a href={$comments_href} id="diggs-{$display_node.node_id}" class="article-icon circle" aria-label="View comments and discussions">
-        &#9959;
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+          <path d="M12 21.2L6.95 5.64L20.18 15.26H3.82L17.05 5.64Z"></path>
+        </svg>
       </a>
     </li>
     <!--/sdg-->
     <!--sdg:{$vote_oid}:dn-->
     <li>
       <a href={$comments_href} class="article-icon circle" aria-label="View comments and discussions">
-        &#9959;
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+          <path d="M12 21.2L6.95 5.64L20.18 15.26H3.82L17.05 5.64Z"></path>
+        </svg>
       </a>
     </li>
     <li>
