@@ -1476,3 +1476,12 @@ div.content-view-children div#fh-paginate a.prevnextbutact, div.content-view-chi
   font-size: 14px !important; line-height: 21px !important; padding: 5px !important; width: 95px;
 }
 div.content-view-children div#fh-paginate span { padding-left: 10px !important; padding-right: 10px !important; }
+
+/* The category picture of a story (story page and lists): on the left of the story header, before the title, inside
+   the column at every width (owner 2026-12-11) */
+:root article[id^="firehose-"] header span.topic[id^="topic-"] {
+  position: static !important; float: left !important; top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+  display: block !important; width: 40px !important; height: 40px !important; max-width: 40px; margin: 8px 10px 6px 10px !important; overflow: hidden;
+}
+:root article[id^="firehose-"] header span.topic[id^="topic-"] img { width: 40px !important; height: 40px !important; max-width: 40px; display: block; }
+:root article[id^="firehose-"] header { overflow: hidden; }
