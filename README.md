@@ -42,7 +42,7 @@ per page). Story lists read all their vote counts with one query (`$children|sla
 
 ## Requirements
 
-Exponential 6.0.15, PHP 8.0 to 8.5, se7enxweb/sevenx_slash, se7enxweb/sevenx_diggclone 1.1.33 or newer and
+Exponential 6.0.15, PHP 8.0 to 8.6, se7enxweb/sevenx_slash, se7enxweb/sevenx_diggclone 1.1.33 or newer and
 se7enxweb/sevenx_digg 1.1.9 or newer.
 
 ## License
